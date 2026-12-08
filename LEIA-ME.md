@@ -11,6 +11,7 @@ Repositório único das páginas do O JP Viaja. Um projeto na Cloudflare, o
 | `/estrategista/` | Efeito Reservas, JP Estrategista | antes em `propostas.ojpviaja.com.br` |
 | `/diagnostico/` | Diagnóstico Efeito Reservas | `diagnostico.ojpviaja.com.br` |
 | `/diagnostico/versao2/` | O JP Viaja, versão estática antiga | `ojpviaja.com.br/diagnostico/versao2/` |
+| `/guiamuse/` | Guia Muse para Agentes de Viagens, 25 ideias práticas e Diagnóstico Estratégico | `guiamuse.ojpviaja.com.br` |
 | `/propostas/<cliente>/` | Proposta comercial por cliente | `propostas.ojpviaja.com.br` |
 
 Tudo que está aqui é publicado. Versão aposentada não fica em pasta, fica no
@@ -30,6 +31,9 @@ O diagnóstico precisa de uma regra, porque mora numa subpasta. Na zona
 É reescrita e não redirecionamento, então o endereço continua limpo na barra do
 navegador. Os caminhos de CSS, script e assets do diagnóstico são relativos,
 para a página funcionar tanto na raiz de um domínio quanto numa subpasta.
+
+O guia Muse segue o mesmo desenho pelo `functions/_middleware.js`, que mapeia
+`guiamuse.ojpviaja.com.br` para a pasta `/guiamuse`.
 
 ## Caminhos
 
