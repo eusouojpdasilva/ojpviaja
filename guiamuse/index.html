@@ -74,13 +74,17 @@
   .hero-cap{font-size:12.5px;color:var(--ink-3);margin-top:8px}
 
   /* Como usar */
-  .howto{margin-top:36px}
-  .howto h2{font-family:"Montserrat",sans-serif;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-  @media (max-width:700px){.steps{grid-template-columns:1fr}}
-  .step{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
-  .step .n{font-family:"Montserrat",sans-serif;font-weight:800;font-size:20px;color:var(--gold-dark)}
-  .step p{margin-top:6px;font-size:14.5px;color:var(--ink-2)}
+  .howto{margin-top:40px;background:var(--surface);border:1.5px solid var(--line-strong);border-top:5px solid var(--gold);border-radius:12px;padding:28px 26px 24px;box-shadow:0 10px 30px rgba(22,19,14,.06)}
+  .howto-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:8px}
+  .howto h2{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(28px,5vw,36px);font-weight:700;letter-spacing:-.01em;line-height:1.1;color:var(--ink)}
+  .howto-sub{margin-top:10px;font-size:15.5px;line-height:1.55;color:var(--ink-2);max-width:38em}
+  .howto-sub strong{color:var(--ink)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  @media (max-width:700px){.steps{grid-template-columns:1fr}.howto{padding:22px 18px 18px}}
+  .step{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+  .step .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--black);color:var(--gold);font-family:"Montserrat",sans-serif;font-weight:800;font-size:15px}
+  @media (prefers-color-scheme: dark){.step .n{background:var(--gold);color:#0E0E0E}}
+  .step p{margin-top:10px;font-size:14.5px;color:var(--ink-2)}
   .step p strong{color:var(--ink)}
   .access-note{margin-top:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:14px 18px;font-size:14.5px;color:var(--ink-2)}
   .access-note strong{color:var(--ink)}
@@ -101,34 +105,45 @@
   .codigo .copy-btn{width:100%;justify-content:center;margin-top:10px}
   .code-deadline{margin-top:10px;font-size:12.5px;color:#A79F86;text-align:center}
 
-  /* Toolbar */
-  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:28px 0 12px;margin-top:8px}
-  .search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:8px;padding:0 14px}
+  /* Toolbar - normal, sem fixar na rolagem */
+  .toolbar{padding:28px 0 4px;margin-top:8px}
+  .search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:10px;padding:0 14px}
   .search svg{flex:none;width:18px;height:18px;stroke:var(--ink-3);fill:none;stroke-width:2;stroke-linecap:round}
-  .search input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15.5px;padding:13px 0;outline:none;min-width:0}
+  .search input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:13px 0;outline:none;min-width:0}
   .search input::placeholder{color:var(--ink-3)}
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .filters button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;min-height:38px}
+  .filters button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;min-height:38px;line-height:1.2;text-align:center}
   .filters button:hover{border-color:var(--ink-3);color:var(--ink)}
   .filters button.on{background:var(--black);border-color:var(--black);color:#F7F5F0}
   @media (prefers-color-scheme: dark){.filters button.on{background:var(--gold);border-color:var(--gold);color:#0E0E0E}}
-  .count{margin-top:12px;font-size:13px;color:var(--ink-3)}
+  .count{margin-top:12px;font-size:13.5px;color:var(--ink-3);line-height:1.4}
   .count b{color:var(--ink)}
-
-  /* Grupos e cards */
-  .group{margin-top:36px}
-  .group-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
-  .group-head h2{font-family:"Libre Caslon Text",Georgia,serif;font-size:22px;font-weight:700}
-  .group-head span{font-size:12.5px;color:var(--ink-3);font-weight:600;white-space:nowrap}
-  .group-head .range{margin-left:auto;font-family:"Montserrat",sans-serif;font-size:12px;font-weight:800;color:var(--gold-dark);letter-spacing:.06em}
   @media (max-width:640px){
-    .group-head{flex-wrap:wrap;row-gap:4px}
-    .group-head span{white-space:normal}
-    .group-head .range{margin-left:0}
+    .page{padding:0 16px 72px}
+    .toolbar{padding-top:22px}
+    .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .filters button{width:100%;padding:10px 10px;font-size:13px;min-height:42px;display:flex;align-items:center;justify-content:center}
+    .filters button[data-filtro="todas"]{grid-column:1 / -1}
+    .search input{font-size:16px}
+    .search input::placeholder{font-size:14.5px}
   }
 
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin-top:12px}
-  @media (max-width:560px){.card{padding:18px 16px}}
+  /* Grupos e cards */
+  .group{margin-top:40px}
+  .group-head{display:flex;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+  .group-head h2{font-family:"Libre Caslon Text",Georgia,serif;font-size:24px;font-weight:700;line-height:1.15}
+  .group-head span{font-size:13.5px;color:var(--ink-2);font-weight:500;line-height:1.45}
+  .group-head .range{margin-left:auto;flex:none;font-family:"Montserrat",sans-serif;font-size:11.5px;font-weight:800;color:var(--gold-dark);letter-spacing:.06em;text-transform:uppercase;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  @media (max-width:640px){
+    .group{margin-top:34px}
+    .group-head{flex-direction:column;align-items:flex-start;gap:6px}
+    .group-head h2{font-size:26px}
+    .group-head span{white-space:normal}
+    .group-head .range{margin-left:0;margin-top:2px}
+  }
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-top:12px}
+  @media (max-width:560px){.card{padding:18px 16px}.card-top{gap:12px}.card h3{font-size:16.5px;line-height:1.3}.situation{font-size:14px;line-height:1.5}.prompt p{font-size:14.5px}.card-foot{gap:10px}.card-foot > div{min-width:0;flex:1 1 100%}}
   .card-top{display:flex;gap:14px;align-items:flex-start}
   .num{flex:none;width:34px;height:34px;border-radius:6px;background:var(--black);color:var(--gold);font-family:"Montserrat",sans-serif;font-weight:800;font-size:14px;display:grid;place-items:center;margin-top:2px}
   @media (prefers-color-scheme: dark){.num{background:var(--gold);color:#0E0E0E}}
@@ -276,7 +291,16 @@
   .q-send-final.sent{animation:none}
   body.modal-open{overflow:hidden}
 
-  #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);z-index:50;background:var(--black);color:#F7F5F0;border-radius:8px;padding:11px 18px;font-size:14px;font-weight:600;transition:transform .3s ease;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  /* Botão voltar ao topo */
+  .back-top{position:fixed;right:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),0px));z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);background:var(--black);color:var(--gold);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:1;pointer-events:auto;transition:background .2s ease,transform .2s ease}
+  .back-top svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .back-top.show{opacity:1;pointer-events:auto}
+  .back-top:hover{background:#1E1B14}
+  .back-top:active{transform:scale(.96)}
+  @media (prefers-color-scheme: dark){.back-top{background:var(--gold);color:#0E0E0E;border-color:var(--gold)}}
+  @media (min-width:900px){.back-top{right:28px;bottom:28px;width:52px;height:52px}}
+
+  #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);z-index:50;background:var(--black);color:#F7F5F0;border-radius:8px;padding:11px 18px;font-size:14px;font-weight:600;transition:transform .3s ease;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center}
   #toast.show{transform:translate(-50%,0)}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -284,7 +308,7 @@
     .reveal{opacity:1;transform:none}
     .q-step.active{animation:none}
   }
-  @media print{.topbar,.toolbar,#toast,.modal-overlay{display:none}.card{break-inside:avoid}.reveal{opacity:1;transform:none}}
+  @media print{.topbar,.toolbar,#toast,.modal-overlay,.back-top{display:none}.card{break-inside:avoid}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -334,7 +358,9 @@
   </section>
 
   <section class="howto reveal" aria-label="Como usar este guia">
-    <h2>Como usar em 30 segundos</h2>
+    <p class="howto-eyebrow">Comece por aqui · Leva 30 segundos</p>
+    <h2>Como usar este guia</h2>
+    <p class="howto-sub">Não precisa ler tudo de uma vez. <strong>Siga estes 3 passos</strong> e já comece pela ideia que resolve o seu problema de hoje.</p>
     <div class="steps">
       <div class="step reveal reveal-d1"><span class="n">1</span><p><strong>Comece pelo problema de hoje.</strong> Use a busca ou os filtros por área e pegue a ideia que resolve o que está na sua frente agora.</p></div>
       <div class="step reveal reveal-d2"><span class="n">2</span><p><strong>Copie e adapte o prompt.</strong> Troque destino, perfil, datas e prazos pelos da sua agência antes de enviar.</p></div>
@@ -346,7 +372,7 @@
   <div class="toolbar">
     <label class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input type="search" id="busca" placeholder="Buscar: roteiro, follow-up, comissão, legenda…" aria-label="Buscar nas 25 ideias" />
+      <input type="search" id="busca" placeholder="Buscar: roteiro, follow-up, comissão" aria-label="Buscar nas 25 ideias" />
     </label>
     <div class="filters" role="group" aria-label="Filtrar por área da agência">
       <button type="button" data-filtro="todas" class="on">Todas</button>
@@ -506,6 +532,10 @@
     </div>
   </div>
 </div>
+
+<button type="button" class="back-top" id="back-top" aria-label="Voltar ao topo da página" title="Voltar ao topo">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
 
 <div id="toast" role="status" aria-live="polite">Prompt copiado. Agora adapte para a sua agência.</div>
 
@@ -803,6 +833,24 @@
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
     els.forEach(function(el){ io.observe(el); });
+  })();
+
+  /* Botão voltar ao topo */
+  (function(){
+    var btn = document.getElementById("back-top");
+    if (!btn) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function onScroll(){
+      if (window.scrollY > 420) btn.classList.add("show");
+      else btn.classList.remove("show");
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    btn.addEventListener("click", function(){
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      var topo = document.getElementById("topo");
+      if (topo) { topo.setAttribute("tabindex", "-1"); }
+    });
   })();
 
   /* Modal de qualificação: Diagnóstico Estratégico → WhatsApp 55 61 98178-4728
