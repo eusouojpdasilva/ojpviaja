@@ -10,6 +10,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+n.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '624939583104460');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=624939583104460&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <style>
   :root{
     color-scheme: light dark;
@@ -171,6 +188,7 @@
   .diag-mid-btn{flex:none;display:inline-flex;align-items:center;background:#0E0E0E;color:#F7F5F0;border-radius:6px;padding:13px 20px;font-weight:700;font-size:15px;text-decoration:none;min-height:48px;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
   .diag-mid-btn:hover{background:#2A2620;transform:translateY(-1px);box-shadow:0 6px 18px rgba(14,14,14,.22)}
   .diag-mid-btn:active{transform:scale(.98)}
+  .diag-top{margin-top:28px}
   @media (max-width:560px){.diag-mid{padding:20px 18px}.diag-mid-btn{width:100%;justify-content:center}}
 
   /* Fecho */
@@ -339,7 +357,16 @@
     </figure>
   </section>
 
-  <section class="codigo reveal" aria-label="Código de convite para o Muse">
+  <div class="diag-mid diag-top reveal">
+    <div class="diag-mid-text">
+      <p class="lbl">Diagnóstico Estratégico</p>
+      <h3>Já reconheceu onde a sua agência trava?</h3>
+      <p>Você não precisa ler as 25 ideias para pedir ajuda. Vá direto ao diagnóstico no fim da página e eu analiso a sua operação com você, da captação ao pós-venda.</p>
+    </div>
+    <a class="diag-mid-btn" href="#diagnostico">Ir direto para o diagnóstico ↓</a>
+  </div>
+
+  <section class="codigo" aria-label="Código de convite para o Muse">
     <div>
       <p class="lbl">Acesso liberado</p>
       <h2>Seu código de convite para o Muse</h2>
