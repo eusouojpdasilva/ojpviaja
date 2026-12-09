@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aula Muse para Agentes de Viagens</title>
 <meta name="claude:search" content="Página de captação de uma aula ao vivo sobre o Muse para agentes de viagens, em 15 de dezembro. Fundo quase preto com paisagens de viagem passando atrás do topo, o mascote da Muse no destaque, destaques em serifa itálica dourada, contagem regressiva, caminho do pedido de viagem do post ao follow-up, seção quem sou e formulário de nome e WhatsApp que leva para um grupo.">
+<!-- Meta Pixel do @ojpviaja -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','624939583104460');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=624939583104460&ev=PageView&noscript=1" alt=""></noscript>
+<!-- Fim do Meta Pixel -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -98,7 +110,24 @@ input[aria-invalid=true]{border-color:#E5484D}
 .ok{display:none;max-width:460px;margin-top:28px;padding:22px;border:1px solid rgba(201,168,76,.4);border-radius:16px;background:rgba(201,168,76,.07)}
 .ok h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;color:var(--ouro-cl);line-height:1.1}
 .ok p{margin:8px 0 16px;color:var(--suave);font-size:15px}
-.enviado form{display:none}.enviado .ok{display:block}
+.final .chama{width:auto;padding:0 30px;margin-top:30px}
+.final .micro{margin-top:14px}
+#inscricao{scroll-margin-top:110px}
+.destaca input{border-color:var(--ouro);box-shadow:0 0 0 4px rgba(201,168,76,.15)}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(8,8,8,.72);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s}
+.modal.aberto{opacity:1;pointer-events:auto}
+.modal .caixa{width:min(420px,100%);text-align:center;padding:34px 28px 28px;border-radius:24px;background:linear-gradient(180deg,#1A1814,#121110);border:1px solid rgba(201,168,76,.35);box-shadow:0 40px 80px -20px rgba(0,0,0,.8);transform:translateY(12px) scale(.98);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.modal.aberto .caixa{transform:none}
+.modal img{width:110px;height:auto;margin:-8px auto 6px;display:block}
+.modal h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;line-height:1.05;color:var(--ouro-cl)}
+.modal p{margin-top:10px;color:var(--suave);font-size:15px}
+.anel3{position:relative;width:64px;height:64px;margin:20px auto 0}
+.anel3 svg{width:64px;height:64px;transform:rotate(-90deg)}
+.anel3 circle{fill:none;stroke-width:3}
+.anel3 .f{stroke:var(--fraco)}.anel3 .p{stroke:var(--ouro);stroke-dasharray:176;stroke-dashoffset:176;stroke-linecap:round}
+.modal.aberto .anel3 .p{transition:stroke-dashoffset 3s linear;stroke-dashoffset:0}
+.anel3 b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;color:var(--ink)}
+.modal a{display:inline-block;margin-top:18px;font-size:13px;color:var(--suave)}
 
 /* retrato e cartão do caminho */
 .palco{position:relative;aspect-ratio:4/5;max-height:640px;justify-self:end;width:100%}
@@ -173,7 +202,6 @@ input[aria-invalid=true]{border-color:#E5484D}
 .final .txt{padding-bottom:clamp(64px,9vw,130px)}
 .final p.t{color:var(--suave);margin-top:18px;max-width:520px}
 .final p.t b{color:var(--ink);font-weight:500}
-.final form,.final .ok{max-width:440px}
 .bicho2{position:relative;justify-self:center;width:min(440px,100%)}
 .bicho2 img{display:block;width:100%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6));animation:flutua 6s ease-in-out infinite}
 .bicho2::after{content:"";position:absolute;left:18%;right:18%;bottom:-6px;height:28px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.7),transparent 70%)}
@@ -249,14 +277,13 @@ footer .lema em{color:var(--ouro-cl)}
       <h1>Do post ao follow-up: <span class="g">o Muse dentro da sua rotina de vendas</span> na sua agência de viagens</h1>
       <p class="sub">No dia 15/12, eu abro a tela e mostro o caminho de um pedido de viagem dentro da agência: <b>o post que atrai, o comentário que chega no direct, a qualificação, a proposta e o follow-up.</b> Em cada etapa, o Muse prepara o rascunho. Você revisa, decide e envia.</p>
       <p class="apoio"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Você continua atendendo e vendendo. O Muse prepara, organiza e escreve os rascunhos.</p>
-      <form novalidate data-form>
+      <form novalidate data-form id="inscricao">
         <div class="campo"><label class="sr" hidden for="n1">Seu nome</label><input id="n1" name="nome" placeholder="Seu nome" autocomplete="given-name" required></div>
         <div class="campo"><label class="sr" hidden for="w1">Seu WhatsApp com DDD</label><input id="w1" name="whatsapp" placeholder="Seu WhatsApp com DDD" inputmode="tel" autocomplete="tel" required></div>
         <p class="erro" role="alert"></p>
         <button class="btn" type="submit">Quero entrar no grupo <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
         <p class="micro"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>É por lá que eu envio o acesso à aula e os avisos importantes.</p>
       </form>
-      <div class="ok" aria-live="polite"><h3>Falta um toque.</h3><p>Toque no botão para entrar no grupo de bastidores. O link da aula sai por lá no dia 15/12.</p><a class="btn" data-grupo href="https://chat.whatsapp.com/LLVjxXWKKGnLiKIIyFplkb">Entrar no grupo <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
     </div>
 
     <div class="palco">
@@ -324,14 +351,8 @@ footer .lema em{color:var(--ouro-cl)}
       <p class="rotulo" data-r>Aula ao vivo · Terça, 15/12, às 19h30</p>
       <h2 class="tit" data-r>Entre no grupo para <span class="g">receber o acesso</span></h2>
       <p class="t" data-r>O link da aula e o lembrete do dia 15/12 saem no <b>grupo de bastidores no WhatsApp.</b> Entre agora e o aviso chega até você na hora certa. Na mensagem fixada do grupo já está o guia gratuito com os pedidos que eu faço ao Muse.</p>
-      <form novalidate data-form data-r>
-        <div class="campo"><label hidden for="n2">Seu nome</label><input id="n2" name="nome" placeholder="Seu nome" autocomplete="given-name" required></div>
-        <div class="campo"><label hidden for="w2">Seu WhatsApp com DDD</label><input id="w2" name="whatsapp" placeholder="Seu WhatsApp com DDD" inputmode="tel" autocomplete="tel" required></div>
-        <p class="erro" role="alert"></p>
-        <button class="btn" type="submit">Quero entrar no grupo <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
-        <p class="micro"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Você sai do grupo quando quiser.</p>
-      </form>
-      <div class="ok" aria-live="polite"><h3>Falta um toque.</h3><p>Toque no botão para entrar no grupo de bastidores. O link da aula sai por lá no dia 15/12.</p><a class="btn" data-grupo href="https://chat.whatsapp.com/LLVjxXWKKGnLiKIIyFplkb">Entrar no grupo <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      <a class="btn chama" href="#inscricao" data-r>Quero entrar no grupo <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+      <p class="micro" data-r><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Leva ao formulário do topo. Nome e WhatsApp, e pronto.</p>
     </div>
     <div class="bicho2" data-r><img src="muse-passaporte.webp" alt="Mascote da Muse com passaporte e cartão de embarque" width="794" height="1100" loading="lazy"></div>
   </div>
@@ -344,10 +365,19 @@ footer .lema em{color:var(--ouro-cl)}
   </div>
 </footer>
 
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="caixa">
+    <img src="muse-passaporte.webp" alt="" width="794" height="1100">
+    <h3 id="mt">Inscrição feita</h3>
+    <p>Aguarde um instante. Estou te levando para o <b>grupo de bastidores no WhatsApp</b>, onde sai o link da aula.</p>
+    <div class="anel3" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="f" cx="32" cy="32" r="28"/><circle class="p" cx="32" cy="32" r="28"/></svg><b id="seg">3</b></div>
+    <a id="irJa" href="https://chat.whatsapp.com/LLVjxXWKKGnLiKIIyFplkb">Se não abrir, toque aqui para entrar</a>
+  </div>
+</div>
+
 <script>
 {
     const LINK_GRUPO = "https://chat.whatsapp.com/LLVjxXWKKGnLiKIIyFplkb";
-  const OBRIGADO = "obrigado.html";
   const AULA = new Date("2026-12-15T19:30:00-03:00").getTime();
 
   const estacoes = [
@@ -406,7 +436,39 @@ footer .lema em{color:var(--ouro-cl)}
   document.querySelectorAll('input[name="whatsapp"]').forEach(i =>
     i.addEventListener("input", () => { i.value = mascara(i.value); }));
 
-  document.querySelectorAll("[data-grupo]").forEach(a => { if (LINK_GRUPO) a.href = LINK_GRUPO; });
+  // Botão do rodapé leva ao formulário do topo e já põe o cursor no nome
+  document.querySelectorAll('a[href="#inscricao"]').forEach(a => a.addEventListener("click", ev => {
+    ev.preventDefault();
+    const f = document.getElementById("inscricao");
+    f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    f.classList.add("destaca");
+    setTimeout(() => { f.nome.focus({ preventScroll: true }); }, 600);
+    setTimeout(() => f.classList.remove("destaca"), 2600);
+  }));
+
+  // Onde o lead fica guardado: o mesmo Google Form da planilha de leads do O JP Viaja
+  // (usado pela página da aula em aulas.ojpviaja.com.br). Trocar pelo CRM quando a integração sair.
+  const FORM_LEADS = "https://docs.google.com/forms/d/e/1FAIpQLSe0PB2leEVCFp4LhkklK0UvSVn1KyE1srtl1lisfez-ZQxTeg/formResponse";
+  const guardaLead = (nome, zap) => {
+    const q = new URLSearchParams(location.search);
+    let origem = "Aula 15/12, pagina da aula (prévia nova)";
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(k => { if (q.get(k)) origem += " | " + k + "=" + q.get(k); });
+    const dados = new URLSearchParams();
+    dados.append("entry.1044337734", nome);
+    dados.append("entry.516304271", zap);
+    dados.append("entry.263701846", origem);
+    dados.append("entry.2081439899", "Lead aula 15/12, enviado para o grupo");
+    try { fetch(FORM_LEADS, { method: "POST", mode: "no-cors", body: dados, keepalive: true }); } catch (e) {}
+    try { localStorage.setItem("aula1512", JSON.stringify({ nome, zap, quando: new Date().toISOString() })); } catch (e) {}
+  };
+
+  const modal = document.getElementById("modal");
+  const abreModal = () => {
+    modal.classList.add("aberto");
+    let n = 3; const seg = document.getElementById("seg");
+    const t = setInterval(() => { n -= 1; seg.textContent = Math.max(n, 0); if (n <= 0) clearInterval(t); }, 1000);
+    setTimeout(() => { location.href = LINK_GRUPO; }, 3000);
+  };
 
   document.querySelectorAll("[data-form]").forEach(f => {
     f.addEventListener("submit", ev => {
@@ -419,11 +481,10 @@ footer .lema em{color:var(--ouro-cl)}
       if (!nome) { erro.textContent = "Escreva o seu nome."; f.nome.focus(); return; }
       if (zap.length < 10) { erro.textContent = "Coloque o WhatsApp com DDD."; f.whatsapp.focus(); return; }
       erro.textContent = "";
-      // Aqui entra o envio para o CRM ou para a planilha, quando o JP definir
-      try { localStorage.setItem("aula1512", JSON.stringify({ nome, zap })); } catch (e) {}
-      f.parentElement.classList.add("enviado");
-      // A página de obrigado dispara o evento Lead do Pixel e leva para o grupo
-      setTimeout(() => { location.href = OBRIGADO; }, 300);
+      guardaLead(nome, zap);
+      if (window.fbq) fbq("track", "Lead", { content_name: "Aula Muse para Agentes de Viagens 15/12" });
+      f.querySelector("button").disabled = true;
+      abreModal();
     });
   });
 }
