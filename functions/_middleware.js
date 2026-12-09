@@ -11,6 +11,7 @@
 const PASTA_POR_DOMINIO = {
   "diagnostico.ojpviaja.com.br": "/diagnostico",
   "guiamuse.ojpviaja.com.br": "/guiamuse",
+  "aulas.ojpviaja.com.br": "/aula",
 };
 
 export async function onRequest(context) {
