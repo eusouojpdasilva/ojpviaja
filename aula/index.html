@@ -375,7 +375,7 @@
      GRUPO_URL: link de convite do grupo no WhatsApp.
      AULA_ISO: data e horário da aula, para a contagem regressiva. */
   var CONFIG = {
-    GRUPO_URL: "",
+    GRUPO_URL: "https://chat.whatsapp.com/LLVjxXWKKGnLiKIIyFplkb",
     AULA_ISO: "2026-12-15T19:30:00-03:00"
   };
 
@@ -433,10 +433,26 @@
           nome: nome.value.trim(), whatsapp: digitos, quando: new Date().toISOString()
         }));
       } catch (err) {}
+      /* Captura do lead no mesmo formulario/planilha de leads do O JP Viaja,
+         com a origem marcada e as UTMs da URL, antes de ir para o grupo. */
+      try {
+        var q = new URLSearchParams(window.location.search);
+        var origem = "Aula 15/12, pagina aulas";
+        ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){
+          if (q.get(k)) origem += " | " + k + "=" + q.get(k);
+        });
+        var dados = new URLSearchParams();
+        dados.append("entry.1044337734", nome.value.trim());
+        dados.append("entry.516304271", digitos);
+        dados.append("entry.263701846", origem);
+        dados.append("entry.2081439899", "Lead aula 15/12, enviado para o grupo");
+        fetch("https://docs.google.com/forms/d/e/1FAIpQLSe0PB2leEVCFp4LhkklK0UvSVn1KyE1srtl1lisfez-ZQxTeg/formResponse",
+          { method: "POST", mode: "no-cors", body: dados, keepalive: true });
+      } catch (err) {}
       if (CONFIG.GRUPO_URL) {
         aviso.textContent = "Tudo certo, " + nome.value.trim().split(" ")[0] + ". Te levando para o grupo agora.";
         aviso.classList.add("show");
-        window.location.href = CONFIG.GRUPO_URL;
+        setTimeout(function(){ window.location.href = CONFIG.GRUPO_URL; }, 700);
       } else {
         aviso.textContent = "Dados recebidos, " + nome.value.trim().split(" ")[0] + ". O link do grupo entra aqui assim que for liberado.";
         aviso.classList.add("show");
