@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aula Muse para Agentes de Viagens</title>
-<meta name="claude:search" content="Página de captação de uma aula ao vivo sobre o Muse para agentes de viagens, em 15 de dezembro. Fundo quase preto com paisagens de viagem passando atrás do topo, o mascote da Muse no destaque, destaques em serifa itálica dourada, contagem regressiva, faixa rolante, caminho do pedido de viagem do post ao follow-up, seção quem sou e formulário de nome e WhatsApp que leva para um grupo.">
+<meta name="claude:search" content="Página de captação de uma aula ao vivo sobre o Muse para agentes de viagens, em 15 de dezembro. Fundo quase preto com paisagens de viagem passando atrás do topo, o mascote da Muse no destaque, destaques em serifa itálica dourada, contagem regressiva, caminho do pedido de viagem do post ao follow-up, seção quem sou e formulário de nome e WhatsApp que leva para um grupo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -106,125 +106,99 @@ input[aria-invalid=true]{border-color:#E5484D}
 .retrato img,.retrato svg{width:100%;height:100%;object-fit:cover;display:block}
 .retrato::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(14,14,14,.85))}
 .prov{position:absolute;top:14px;right:14px;z-index:2;font-size:11px;font-weight:500;color:var(--suave);background:rgba(14,14,14,.6);border:1px solid var(--fraco);padding:4px 9px;border-radius:999px}
-.cartao{position:absolute;left:-34px;bottom:34px;z-index:3;width:min(300px,78%);padding:18px 18px 14px;border-radius:18px;
-  background:rgba(22,21,19,.86);backdrop-filter:blur(14px);border:1px solid rgba(201,168,76,.28);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
-.cartao h4{font-size:12px;font-weight:500;color:var(--suave);margin-bottom:10px;display:flex;justify-content:space-between}
-.cartao h4 em{font-style:normal;color:var(--ouro-cl)}
-.etapa{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:7px 0;font-size:14px;font-weight:500;border-top:1px solid var(--fraco)}
-.etapa:first-of-type{border-top:0}
-.etapa i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ouro);display:grid;place-items:center}
-.etapa i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ouro)}
-.etapa.ativa i{box-shadow:0 0 0 5px rgba(201,168,76,.16)}
-.etapa.vem i::after{background:transparent}.etapa.vem{color:var(--suave)}
-.etapa small{font-size:11px;font-weight:500;color:var(--ouro-cl);white-space:nowrap}
-.etapa.vem small{color:var(--suave)}
-.etiq{position:absolute;top:30px;left:-22px;z-index:3;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;font-size:13px;font-weight:500;
-  background:rgba(22,21,19,.86);backdrop-filter:blur(14px);border:1px solid var(--fraco)}
-.etiq b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;color:var(--ouro-cl);line-height:1}
-
-/* faixa rolante */
-.faixa{border-block:1px solid rgba(201,168,76,.25);background:linear-gradient(90deg,#14120F,#1B1813,#14120F);overflow:hidden;padding:16px 0}
-.trilho{display:flex;gap:34px;width:max-content;animation:rola 38s linear infinite}
-.trilho span{display:flex;align-items:center;gap:34px;font-size:clamp(18px,2vw,24px);font-weight:500;white-space:nowrap}
-.trilho span em{font-family:var(--serif);font-weight:400;color:var(--ouro-cl)}
-.trilho svg{width:12px;height:12px;fill:none;stroke:var(--ouro);stroke-width:2}
-@keyframes rola{to{transform:translateX(-50%)}}
+/* aparecer ao rolar */
+[data-r]{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+[data-r].vis{opacity:1;transform:none;filter:none}
 
 /* seções */
-.band{padding:clamp(56px,8vw,112px) 0}
-.tit{font-size:clamp(28px,3.4vw,44px);font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;max-width:760px}
-.tit .g{font-size:1.15em}
-.intro{color:var(--suave);margin-top:14px;max-width:620px}
+.band{padding:clamp(72px,10vw,140px) 0}
+.tit{font-size:clamp(30px,3.6vw,48px);font-weight:600;line-height:1.06;letter-spacing:-.025em;text-wrap:balance;max-width:780px}
+.tit .g{font-size:1.14em}
+.rotulo{font-size:13px;font-weight:500;color:var(--ouro-cl);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.rotulo::before{content:"";width:28px;height:1px;background:var(--ouro)}
+.intro{color:var(--suave);margin-top:16px;max-width:560px}
 
-.painel{position:relative;border-radius:28px;padding:clamp(26px,4vw,52px);border:1px solid var(--fraco);overflow:hidden;
-  background:radial-gradient(700px 400px at 0% 100%,rgba(201,168,76,.14),transparent 60%),linear-gradient(180deg,#151412,#111010)}
-.dores{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:34px}
-.dor{grid-column:span 2;padding:22px;border-radius:18px;background:rgba(247,245,240,.03);border:1px solid var(--fraco);transition:border-color .25s,transform .25s}
-.dor:hover{border-color:rgba(201,168,76,.4);transform:translateY(-2px)}
-.dor:nth-child(4),.dor:nth-child(5){grid-column:span 3}
-.ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);margin-bottom:16px}
-.ico svg{width:20px;height:20px;stroke:var(--ouro-cl);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dor p{font-size:16px;line-height:1.5}
-.dor p b{color:var(--ink)}
+/* um dia na agência: linhas com hora */
+.dia{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--fraco)}
+.linha{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:baseline;padding:clamp(22px,3vw,34px) 0;border-bottom:1px solid var(--fraco);position:relative}
+.linha::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--ouro);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+.linha.vis::after{width:100%}
+.hora{font-family:var(--serif);font-style:italic;font-size:clamp(26px,2.6vw,34px);color:var(--ouro-cl);line-height:1;font-variant-numeric:tabular-nums}
+.linha p{font-size:clamp(20px,2.2vw,28px);line-height:1.3;font-weight:300;letter-spacing:-.01em;color:var(--suave);max-width:820px}
+.linha p b{color:var(--ink);font-weight:500}
 
-/* caminho em estações */
-.cabeca{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:end}
-.legenda{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--suave);justify-self:end}
-.legenda span{display:flex;align-items:center;gap:8px}
-.legenda i{width:10px;height:10px;border-radius:3px;background:var(--ouro)}
-.legenda i.v{background:transparent;border:1.5px solid var(--ink)}
-.estacoes{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px}
-.estacoes::before{content:"";position:absolute;left:4%;right:4%;top:27px;height:1px;background:linear-gradient(90deg,transparent,var(--ouro) 8%,var(--ouro) 92%,transparent);opacity:.55}
-.est{position:relative;display:flex;flex-direction:column}
-.num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--ouro);
-  font-family:var(--serif);font-style:italic;font-size:26px;color:var(--ouro-cl);position:relative;z-index:1;margin-bottom:18px}
-.est h3{font-size:19px;font-weight:600;margin-bottom:12px}
-.bloco{border-radius:14px;padding:14px;font-size:14.5px;line-height:1.5;flex:1}
-.bloco+.bloco{margin-top:8px;flex:none}
-.bloco small{display:block;font-size:11.5px;font-weight:600;margin-bottom:6px}
-.muse{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.28)}
-.muse small{color:var(--ouro-cl)}
-.voce{border:1px solid var(--fraco)}
-.voce small{color:var(--ink)}
-.voce{color:var(--suave)}
-.extra{margin-top:16px;display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;border:1px dashed rgba(201,168,76,.4);font-size:15.5px}
-.extra .ico{margin:0;flex:none}
-.fecha{margin-top:40px;font-family:var(--serif);font-size:clamp(24px,2.7vw,34px);line-height:1.2;max-width:820px;text-wrap:balance}
+/* o caminho: lista fixa à esquerda, etapas rolando à direita */
+.caminho{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);margin-top:clamp(40px,5vw,72px)}
+.fixo{position:sticky;top:110px;align-self:start}
+.indice{list-style:none;border-left:1px solid var(--fraco)}
+.indice li{position:relative;padding:12px 0 12px 22px;font-size:15px;color:rgba(247,245,240,.38);transition:color .4s}
+.indice li::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:1px;background:var(--ouro);transform:scaleY(0);transform-origin:top;transition:transform .5s}
+.indice li.on{color:var(--ink)}
+.indice li.on::before{transform:scaleY(1)}
+.indice li span{font-family:var(--serif);font-style:italic;color:var(--ouro-cl);margin-right:10px}
+.legenda{margin-top:26px;font-size:13px;color:var(--suave);line-height:1.7}
+.legenda em{font-style:normal;color:var(--ouro-cl)}
+.etapa2{min-height:58vh;display:flex;flex-direction:column;justify-content:center;padding:28px 0;opacity:.22;transition:opacity .6s}
+.etapa2.on{opacity:1}
+.etapa2 h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(46px,6vw,84px);line-height:.95;color:var(--ouro-cl);letter-spacing:-.01em}
+.etapa2 .prep{margin-top:22px;font-size:clamp(19px,1.9vw,23px);line-height:1.45;font-weight:300;max-width:560px}
+.etapa2 .prep small,.etapa2 .voce small{display:block;font-size:12px;font-weight:500;color:var(--suave);margin-bottom:8px}
+.etapa2 .voce{margin-top:22px;padding-top:18px;border-top:1px solid var(--fraco);max-width:560px;font-size:16px;color:var(--ink)}
+.rodape-caminho{margin-top:clamp(24px,4vw,48px);padding-top:28px;border-top:1px solid var(--fraco);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
+.rodape-caminho p{font-size:17px;color:var(--suave)}
+.rodape-caminho p b{color:var(--ink);font-weight:500}
+.fecha{margin-top:clamp(56px,7vw,96px);font-family:var(--serif);font-size:clamp(28px,3.4vw,46px);line-height:1.12;max-width:900px;text-wrap:balance}
 .fecha em{color:var(--ouro-cl)}
 
 /* quem sou */
-.sou{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--fraco);background:var(--carta)}
-.sou .foto{position:relative;min-height:520px;background:#121110}
+.sou{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.sou .foto{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#121110;border:1px solid rgba(201,168,76,.22)}
 .sou .foto img,.sou .foto svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.selo{position:absolute;left:18px;bottom:18px;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(14,14,14,.72);backdrop-filter:blur(10px);border:1px solid var(--fraco);font-size:13px;font-weight:500}
-.selo b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;color:var(--ouro-cl);line-height:.9}
-.sou .txt{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
-.quem{font-size:14px;font-weight:500;color:var(--ouro-cl);display:flex;gap:10px;align-items:center;margin-bottom:12px}
-.quem::before{content:"";width:3px;height:18px;background:var(--ouro);border-radius:2px}
-.nome{font-size:clamp(34px,4vw,52px);font-weight:600;letter-spacing:-.02em;line-height:1.02}
+.selo{position:absolute;left:20px;bottom:20px;z-index:2;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;line-height:1.35}
+.selo b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:56px;color:var(--ouro-cl);line-height:.8}
+.nome{font-size:clamp(40px,5vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1}
 .nome .g{font-size:1.1em}
-.sou .txt p{color:var(--suave);margin-top:16px;max-width:560px}
-.sou .txt p b{color:var(--ink)}
-.citacao{margin-top:26px;padding-top:22px;border-top:1px solid var(--fraco);font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.25;color:var(--ink)}
+.sou .txt p{color:var(--suave);margin-top:18px;max-width:540px}
+.sou .txt p b{color:var(--ink);font-weight:500}
+.citacao{margin-top:30px;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.4vw,30px);line-height:1.2;color:var(--ink)}
+.citacao::before{content:"";display:block;width:40px;height:1px;background:var(--ouro);margin-bottom:18px}
 
-/* CTA final */
-.final{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(28px,4.5vw,60px);border-radius:28px;overflow:hidden;
-  border:1px solid rgba(201,168,76,.35);background:radial-gradient(600px 420px at 100% 0%,rgba(201,168,76,.22),transparent 62%),linear-gradient(160deg,#1A1814,#100F0E)}
-.final form,.final .ok{margin-top:0;max-width:none}
-.final .marca{font-size:14px;font-weight:500;color:var(--suave);margin-bottom:14px}
-.final .marca em{font-family:var(--serif);font-size:20px;color:var(--ouro-cl)}
-.final p.t{color:var(--suave);margin-top:14px}
-.final p.t b{color:var(--ink)}
+/* CTA final com o mascote */
+.final{position:relative;overflow:hidden;padding:clamp(80px,11vw,150px) 0 0;
+  background:radial-gradient(700px 520px at 78% 55%,rgba(201,168,76,.26),transparent 62%),linear-gradient(180deg,var(--bg),#13110E 60%,#0B0B0A)}
+.final::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.5),transparent)}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:end}
+.final .txt{padding-bottom:clamp(64px,9vw,130px)}
+.final p.t{color:var(--suave);margin-top:18px;max-width:520px}
+.final p.t b{color:var(--ink);font-weight:500}
+.final form,.final .ok{max-width:440px}
+.bicho2{position:relative;justify-self:center;width:min(440px,100%)}
+.bicho2 img{display:block;width:100%;height:auto;filter:drop-shadow(0 40px 50px rgba(0,0,0,.6));animation:flutua 6s ease-in-out infinite}
+.bicho2::after{content:"";position:absolute;left:18%;right:18%;bottom:-6px;height:28px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.7),transparent 70%)}
+@keyframes flutua{50%{transform:translateY(-10px) rotate(-1deg)}}
 
-footer{padding:40px 0 56px;border-top:1px solid var(--fraco);margin-top:clamp(56px,8vw,100px)}
+footer{padding:36px 0 52px;border-top:1px solid var(--fraco);background:#0B0B0A}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--suave)}
 footer .lema{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink)}
 footer .lema em{color:var(--ouro-cl)}
 
-@media(max-width:980px){
-  .estacoes{grid-template-columns:minmax(0,1fr);gap:0}
-  .estacoes::before{left:27px;right:auto;top:28px;bottom:28px;width:1px;height:auto;background:linear-gradient(180deg,var(--ouro),var(--ouro))}
-  .est{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:18px;padding-bottom:26px}
-  .est .num{grid-row:span 4;margin:0}
-  .cabeca{grid-template-columns:minmax(0,1fr)}.legenda{justify-self:start}
-}
 @media(max-width:900px){
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .palco{justify-self:center;max-width:460px;max-height:none}
-  .cartao{left:-10px}.etiq{left:-10px}
-  .sou,.final{grid-template-columns:minmax(0,1fr)}
-  .sou .foto{min-height:420px}
-  .dores{grid-template-columns:minmax(0,1fr)}.dor,.dor:nth-child(4),.dor:nth-child(5){grid-column:auto}
+  .caminho,.rodape-caminho,.sou,.final .wrap{grid-template-columns:minmax(0,1fr)}
+  .fixo{display:none}
+  .etapa2{min-height:0;opacity:1;padding:34px 0;border-bottom:1px solid var(--fraco)}
+  .final .txt{padding-bottom:0}
+  .bicho2{width:min(320px,80%);order:-1}
 }
 @media(max-width:600px){
   body{font-size:16px}
   .cont{gap:10px}.cont strong{font-size:18px}
   .topo .wrap{justify-content:center}
   .pills .pill:nth-child(2){display:none}
-  .cartao{left:12px;right:12px;width:auto;bottom:12px}
-  .etiq{left:12px;top:12px}
+  .linha{grid-template-columns:minmax(0,1fr);gap:8px}
 }
-@media(prefers-reduced-motion:reduce){.trilho,.dot,.cena,.retrato .bicho{animation:none}.cena:first-child{opacity:1}html{scroll-behavior:auto}.btn,.dor{transition:none}}
+@media(prefers-reduced-motion:reduce){.dot,.cena,.bicho2 img{animation:none}.cena:first-child{opacity:1}html{scroll-behavior:auto}[data-r]{opacity:1;transform:none;filter:none;transition:none}.etapa2,.indice li,.linha::after{transition:none}}
 </style>
 </head>
 <body>
@@ -291,77 +265,74 @@ footer .lema em{color:var(--ouro-cl)}
   </div>
 </section>
 
-<div class="faixa" aria-hidden="true"><div class="trilho" id="trilho"></div></div>
-
 <section class="band">
   <div class="wrap">
-    <div class="painel">
-      <h2 class="tit">Se a sua semana se parece com isso, <span class="g">a aula é para você</span></h2>
-      <div class="dores">
-        <div class="dor"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/></svg></div><p><b>O post da semana fica para amanhã,</b> porque o atendimento engole o dia</p></div>
-        <div class="dor"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 18V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"/><path d="M8 9h8M8 12h6"/></svg></div><p><b>O seu WhatsApp lota</b> e a conversa boa some no meio das outras</p></div>
-        <div class="dor"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg></div><p><b>O orçamento sai, a cliente visualiza</b> e o retorno fica para quando der tempo</p></div>
-        <div class="dor"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h4"/></svg></div><p><b>A proposta é montada correndo,</b> entre uma ligação e outra</p></div>
-        <div class="dor"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></div><p><b>Conteúdo, atendimento, venda e operação</b> passam todos por você</p></div>
-      </div>
+    <p class="rotulo" data-r>Um dia comum na agência</p>
+    <h2 class="tit" data-r>Se a sua semana se parece com isso, <span class="g">a aula é para você</span></h2>
+    <div class="dia">
+      <div class="linha" data-r><span class="hora">08h10</span><p><b>O seu WhatsApp lota</b> e a conversa boa some no meio das outras.</p></div>
+      <div class="linha" data-r><span class="hora">11h40</span><p><b>A proposta é montada correndo,</b> entre uma ligação e outra.</p></div>
+      <div class="linha" data-r><span class="hora">15h20</span><p><b>O orçamento sai, a cliente visualiza</b> e o retorno fica para quando der tempo.</p></div>
+      <div class="linha" data-r><span class="hora">18h50</span><p><b>O post da semana fica para amanhã,</b> porque o atendimento engoliu o dia.</p></div>
+      <div class="linha" data-r><span class="hora">22h30</span><p><b>Conteúdo, atendimento, venda e operação</b> passaram todos por você.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="cabeca">
-      <div>
-        <h2 class="tit">O que você vai ver o Muse <span class="g">preparar na aula</span></h2>
-        <p class="intro">Um pedido de viagem, do post ao follow-up. Em cada estação, o que o Muse deixa pronto e o que continua com você.</p>
+    <p class="rotulo" data-r>Na tela, ao vivo</p>
+    <h2 class="tit" data-r>O que você vai ver o Muse <span class="g">preparar na aula</span></h2>
+    <p class="intro" data-r>Um pedido de viagem, do post ao follow-up. Em cada etapa, o que o Muse deixa pronto e o que continua com você.</p>
+    <div class="caminho">
+      <div class="fixo">
+        <ol class="indice" id="indice"></ol>
+        <p class="legenda"><em>O Muse</em> prepara o rascunho.<br><em>Você</em> revisa, decide e envia.</p>
       </div>
-      <div class="legenda"><span><i></i>O Muse prepara</span><span><i class="v"></i>Você decide</span></div>
+      <div id="etapas"></div>
     </div>
-    <div class="estacoes" id="estacoes"></div>
-    <div class="extra"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M8 11l2 2 4-4M8 17h8"/></svg></div><p><b>E o dia começa com uma lista</b> de pendências e retornos, montada com o que você passou para o Muse.</p></div>
-    <p class="fecha">A aula é para a agente que já vende, sozinha ou com equipe pequena, e quer trocar <em>o improviso por processo.</em></p>
+    <div class="rodape-caminho">
+      <span></span>
+      <p data-r><b>E o dia começa com uma lista</b> de pendências e retornos, montada com o que você passou para o Muse.</p>
+    </div>
+    <p class="fecha" data-r>A aula é para a agente que já vende, sozinha ou com equipe pequena, e quer trocar <em>o improviso por processo.</em></p>
   </div>
 </section>
 
 <section class="band" style="padding-top:0" id="quem-sou">
-  <div class="wrap">
-    <div class="sou">
-      <div class="foto">
-        <svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto provisória do João Paulo"><use href="#pessoa"/></svg>
-        <span class="prov">Foto provisória</span>
-        <div class="selo"><b>19</b>anos viajando o mundo<br>como nômade digital</div>
-      </div>
-      <div class="txt">
-        <p class="quem">Quem conduz a aula</p>
-        <h2 class="nome">João <span class="g">Paulo</span></h2>
-        <p>Sou o João Paulo, do @ojpviaja. Viajo o mundo há dezenove anos e conheço o turismo pelo lado de quem compra, escolhe destino e decide a viagem.</p>
-        <p>Hoje eu <b>implemento IA, conteúdo e atendimento dentro de agências de viagens</b> e de hotelaria boutique. O trabalho acontece na operação do cliente, com captação, organização dos leads, proposta e follow-up rodando no dia a dia.</p>
-        <p>Na aula eu mostro o processo com a tela aberta, do jeito que eu uso na prática.</p>
-        <p class="citacao">Estratégia antes da ferramenta. Sistema antes da pressa.</p>
-      </div>
+  <div class="wrap sou">
+    <div class="foto" data-r>
+      <svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto provisória do João Paulo"><use href="#pessoa"/></svg>
+      <span class="prov">Foto provisória</span>
+      <div class="selo"><b>19</b>anos viajando o mundo<br>como nômade digital</div>
+    </div>
+    <div class="txt">
+      <p class="rotulo" data-r>Quem conduz a aula</p>
+      <h2 class="nome" data-r>João <span class="g">Paulo</span></h2>
+      <p data-r>Sou o João Paulo, do @ojpviaja. Viajo o mundo há dezenove anos e conheço o turismo pelo lado de quem compra, escolhe destino e decide a viagem.</p>
+      <p data-r>Hoje eu <b>implemento IA, conteúdo e atendimento dentro de agências de viagens</b> e de hotelaria boutique. O trabalho acontece na operação do cliente, com captação, organização dos leads, proposta e follow-up rodando no dia a dia.</p>
+      <p data-r>Na aula eu mostro o processo com a tela aberta, do jeito que eu uso na prática.</p>
+      <p class="citacao" data-r>Estratégia antes da ferramenta. Sistema antes da pressa.</p>
     </div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="grupo">
+<section class="final" id="grupo">
   <div class="wrap">
-    <div class="final">
-      <div>
-        <p class="marca">Aula ao vivo · <em>Muse para Agentes de Viagens</em></p>
-        <h2 class="tit">Entre no grupo para <span class="g">receber o acesso</span></h2>
-        <p class="t">O link da aula e o lembrete do dia 15/12 saem no <b>grupo de bastidores no WhatsApp.</b> Entre agora e o aviso chega até você na hora certa. Na mensagem fixada do grupo já está o guia gratuito com os pedidos que eu faço ao Muse.</p>
-      </div>
-      <div class="caixa-form">
-        <form novalidate data-form>
-          <div class="campo"><label hidden for="n2">Seu nome</label><input id="n2" name="nome" placeholder="Seu nome" autocomplete="given-name" required></div>
-          <div class="campo"><label hidden for="w2">Seu WhatsApp com DDD</label><input id="w2" name="whatsapp" placeholder="Seu WhatsApp com DDD" inputmode="tel" autocomplete="tel" required></div>
-          <p class="erro" role="alert"></p>
-          <button class="btn" type="submit">Quero entrar no grupo <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
-          <p class="micro"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Você sai do grupo quando quiser.</p>
-        </form>
-        <div class="ok" aria-live="polite"><h3>Falta um toque.</h3><p>Toque no botão para entrar no grupo de bastidores. O link da aula sai por lá no dia 15/12.</p><a class="btn" data-grupo href="https://chat.whatsapp.com/LLVjxXWKKGnLiKIIyFplkb">Entrar no grupo <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
-      </div>
+    <div class="txt caixa-form">
+      <p class="rotulo" data-r>Aula ao vivo · Terça, 15/12, às 19h30</p>
+      <h2 class="tit" data-r>Entre no grupo para <span class="g">receber o acesso</span></h2>
+      <p class="t" data-r>O link da aula e o lembrete do dia 15/12 saem no <b>grupo de bastidores no WhatsApp.</b> Entre agora e o aviso chega até você na hora certa. Na mensagem fixada do grupo já está o guia gratuito com os pedidos que eu faço ao Muse.</p>
+      <form novalidate data-form data-r>
+        <div class="campo"><label hidden for="n2">Seu nome</label><input id="n2" name="nome" placeholder="Seu nome" autocomplete="given-name" required></div>
+        <div class="campo"><label hidden for="w2">Seu WhatsApp com DDD</label><input id="w2" name="whatsapp" placeholder="Seu WhatsApp com DDD" inputmode="tel" autocomplete="tel" required></div>
+        <p class="erro" role="alert"></p>
+        <button class="btn" type="submit">Quero entrar no grupo <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+        <p class="micro"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Você sai do grupo quando quiser.</p>
+      </form>
+      <div class="ok" aria-live="polite"><h3>Falta um toque.</h3><p>Toque no botão para entrar no grupo de bastidores. O link da aula sai por lá no dia 15/12.</p><a class="btn" data-grupo href="https://chat.whatsapp.com/LLVjxXWKKGnLiKIIyFplkb">Entrar no grupo <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
     </div>
+    <div class="bicho2" data-r><img src="muse-passaporte.webp" alt="Mascote da Muse com passaporte e cartão de embarque" width="794" height="1100" loading="lazy"></div>
   </div>
 </section>
 
@@ -374,27 +345,43 @@ footer .lema em{color:var(--ouro-cl)}
 
 <script>
 {
-  // Troque pelo link do grupo quando chegar
-  const LINK_GRUPO = "https://chat.whatsapp.com/LLVjxXWKKGnLiKIIyFplkb";
+    const LINK_GRUPO = "https://chat.whatsapp.com/LLVjxXWKKGnLiKIIyFplkb";
   const OBRIGADO = "obrigado.html";
   const AULA = new Date("2026-12-15T19:30:00-03:00").getTime();
 
   const estacoes = [
-    {n:"1", t:"Post", muse:"Carrossel com o texto pronto e a cara da sua agência. Vídeo de destino feito com IA, para a semana em que você não quer gravar.", voce:"Revisa e posta."},
-    {n:"2", t:"Comentário", muse:"Legenda com palavra-chave que leva o comentário para o direct, com a primeira mensagem já escrita.", voce:"Conduz a conversa."},
-    {n:"3", t:"Qualificação", muse:"Perguntas para separar quem vai viajar de quem só está pesquisando preço.", voce:"Decide quem segue."},
-    {n:"4", t:"Proposta", muse:"Proposta montada a partir da cotação, com a cara da agência.", voce:"Confere preço e disponibilidade e envia."},
-    {n:"5", t:"Follow-up", muse:"Mensagem para cada orçamento parado, pronta antes de a cliente esfriar.", voce:"Manda na hora certa."}
+    {t:"Post", muse:"Carrossel com o texto pronto e a cara da sua agência. Vídeo de destino feito com IA, para a semana em que você não quer gravar.", voce:"Revisa e posta."},
+    {t:"Comentário", muse:"Legenda com palavra-chave que leva o comentário para o direct, com a primeira mensagem já escrita.", voce:"Conduz a conversa."},
+    {t:"Qualificação", muse:"Perguntas para separar quem vai viajar de quem só está pesquisando preço.", voce:"Decide quem segue."},
+    {t:"Proposta", muse:"Proposta montada a partir da cotação, com a cara da agência.", voce:"Confere preço e disponibilidade e envia."},
+    {t:"Follow-up", muse:"Mensagem para cada orçamento parado, pronta antes de a cliente esfriar.", voce:"Manda na hora certa."}
   ];
-  document.getElementById("estacoes").innerHTML = estacoes.map(e =>
-    `<div class="est"><div class="num">${e.n}</div><h3>${e.t}</h3>
-     <div class="bloco muse"><small>O Muse prepara</small>${e.muse}</div>
-     <div class="bloco voce"><small>Você</small>${e.voce}</div></div>`).join("");
+  document.getElementById("indice").innerHTML = estacoes.map((e, i) => `<li data-i="${i}"><span>${i + 1}</span>${e.t}</li>`).join("");
+  document.getElementById("etapas").innerHTML = estacoes.map((e, i) =>
+    `<article class="etapa2" data-i="${i}"><h3>${e.t}</h3>
+     <p class="prep"><small>O Muse prepara</small>${e.muse}</p>
+     <p class="voce"><small>Você</small>${e.voce}</p></article>`).join("");
 
-  const itens = ["Ao vivo", "<em>15 de dezembro</em>", "19h30", "Muse para Agentes de Viagens", "<em>do post ao follow-up</em>"];
-  const losango = '<svg viewBox="0 0 12 12"><path d="M6 1 11 6 6 11 1 6z"/></svg>';
-  const volta = itens.map(t => `<span>${t}${losango}</span>`).join("");
-  document.getElementById("trilho").innerHTML = volta + volta + volta + volta;
+  const itensIndice = [...document.querySelectorAll("#indice li")];
+  const etapas = [...document.querySelectorAll(".etapa2")];
+  const ativa = i => {
+    etapas.forEach(el => el.classList.toggle("on", el.dataset.i == i));
+    itensIndice.forEach(el => el.classList.toggle("on", el.dataset.i <= i));
+  };
+  ativa(0);
+  const obsEtapas = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) ativa(+e.target.dataset.i); });
+  }, { rootMargin: "-45% 0px -45% 0px" });
+  etapas.forEach(el => obsEtapas.observe(el));
+
+  const obsRevela = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); obsRevela.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll("[data-r]").forEach((el, i) => {
+    const irmaos = el.parentElement.querySelectorAll(":scope > [data-r]");
+    el.style.transitionDelay = (Math.min([...irmaos].indexOf(el), 5) * 80) + "ms";
+    obsRevela.observe(el);
+  });
 
   const dois = v => String(Math.max(0, v)).padStart(2, "0");
   const tick = () => {
