@@ -154,6 +154,8 @@ input[aria-invalid=true]{border-color:#E5484D}
 .sou{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .sou .foto{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#121110;border:1px solid rgba(201,168,76,.22)}
 .sou .foto img,.sou .foto svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sou .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(14,14,14,.75))}
+.selo{z-index:2}
 .selo{position:absolute;left:20px;bottom:20px;z-index:2;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;line-height:1.35}
 .selo b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:56px;color:var(--ouro-cl);line-height:.8}
 .nome{font-size:clamp(40px,5vw,64px);font-weight:600;letter-spacing:-.03em;line-height:1}
@@ -302,8 +304,7 @@ footer .lema em{color:var(--ouro-cl)}
 <section class="band" style="padding-top:0" id="quem-sou">
   <div class="wrap sou">
     <div class="foto" data-r>
-      <svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto provisória do João Paulo"><use href="#pessoa"/></svg>
-      <span class="prov">Foto provisória</span>
+      <img src="joao-paulo.webp" alt="João Paulo num café, olhando pela janela" width="880" height="1100" loading="lazy">
       <div class="selo"><b>19</b>anos viajando o mundo<br>como nômade digital</div>
     </div>
     <div class="txt">
