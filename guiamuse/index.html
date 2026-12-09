@@ -372,10 +372,13 @@ src="https://www.facebook.com/tr?id=624939583104460&ev=PageView&noscript=1"
         <li><strong>Proposta montada</strong> a partir da cotação, para conferir e enviar</li>
         <li><strong>Follow-up de orçamento parado</strong> pronto antes de a cliente esfriar</li>
       </ul>
-      <div class="aula-cta">
-        <a class="aula-btn" href="https://aulas.ojpviaja.com.br/?utm_source=guia-muse&utm_medium=isca&utm_campaign=aula-15-12&utm_content=rodape">Quero entrar no grupo</a>
-        <span>É por lá que eu envio o acesso à aula e os avisos importantes. Você sai do grupo quando quiser.</span>
-      </div>
+      <form class="aula-form" id="form-aula" novalidate>
+        <input type="text" name="nome" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome" />
+        <input type="tel" name="whatsapp" placeholder="Seu WhatsApp com DDD" autocomplete="tel" inputmode="tel" aria-label="Seu WhatsApp com DDD" />
+        <button class="aula-btn" type="submit">Quero entrar no grupo</button>
+        <span style="font-size:13px;color:#A79F86">É por lá que eu envio o acesso à aula e os avisos importantes. Você sai do grupo quando quiser.</span>
+        <p class="aviso" role="status"></p>
+      </form>
     </div>
   </section>
 
@@ -707,6 +710,46 @@ src="https://www.facebook.com/tr?id=624939583104460&ev=PageView&noscript=1"
     });
   })();
 
+
+  /* Aula de 15/12 no guia: captura nome e WhatsApp e direciona para o grupo.
+     Origem marcada como isca do guia, com as UTMs da URL quando houver. */
+  (function(){
+    var form = document.getElementById("form-aula");
+    if (!form) return;
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var nome = form.querySelector("[name=nome]");
+      var whats = form.querySelector("[name=whatsapp]");
+      var aviso = form.querySelector(".aviso");
+      var digitos = whats.value.replace(/\D/g, "");
+      nome.classList.toggle("erro", nome.value.trim().length < 2);
+      whats.classList.toggle("erro", digitos.length < 10 || digitos.length > 13);
+      if (nome.classList.contains("erro") || whats.classList.contains("erro")) {
+        aviso.textContent = "Confira seu nome e seu WhatsApp com DDD para entrar no grupo.";
+        aviso.classList.add("show");
+        return;
+      }
+      try {
+        var q = new URLSearchParams(window.location.search);
+        var origem = "Aula 15/12, isca guia Muse";
+        ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){
+          if (q.get(k)) origem += " | " + k + "=" + q.get(k);
+        });
+        var dados = new URLSearchParams();
+        dados.append("entry.1044337734", nome.value.trim());
+        dados.append("entry.516304271", digitos);
+        dados.append("entry.263701846", origem);
+        dados.append("entry.2081439899", "Lead aula 15/12 via guia, enviado para o grupo");
+        fetch("https://docs.google.com/forms/d/e/1FAIpQLSe0PB2leEVCFp4LhkklK0UvSVn1KyE1srtl1lisfez-ZQxTeg/formResponse",
+          { method: "POST", mode: "no-cors", body: dados, keepalive: true });
+      } catch (err) {}
+      aviso.textContent = "Tudo certo, " + nome.value.trim().split(" ")[0] + ". Te levando para o grupo agora.";
+      aviso.classList.add("show");
+      setTimeout(function(){
+        window.location.href = "https://chat.whatsapp.com/LLVjxXWKKGnLiKIIyFplkb";
+      }, 700);
+    });
+  })();
 </script>
 </body>
 </html>
