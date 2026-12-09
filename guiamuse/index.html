@@ -743,6 +743,9 @@ src="https://www.facebook.com/tr?id=624939583104460&ev=PageView&noscript=1"
         fetch("https://docs.google.com/forms/d/e/1FAIpQLSe0PB2leEVCFp4LhkklK0UvSVn1KyE1srtl1lisfez-ZQxTeg/formResponse",
           { method: "POST", mode: "no-cors", body: dados, keepalive: true });
       } catch (err) {}
+      if (window.fbq) {
+        fbq("track", "Lead", { content_name: "Aula 15/12 via guia Muse", content_category: "isca-guia" });
+      }
       aviso.textContent = "Tudo certo, " + nome.value.trim().split(" ")[0] + ". Te levando para o grupo agora.";
       aviso.classList.add("show");
       setTimeout(function(){
