@@ -124,7 +124,6 @@ src="https://www.facebook.com/tr?id=624939583104460&ev=PageView&noscript=1"
     .toolbar{padding-top:22px}
     .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .filters button{width:100%;padding:10px 10px;font-size:13px;min-height:42px;display:flex;align-items:center;justify-content:center}
-    .filters button[data-filtro="todas"]{grid-column:1 / -1}
     .search input{font-size:16px}
     .search input::placeholder{font-size:14.5px}
   }
@@ -382,7 +381,6 @@ src="https://www.facebook.com/tr?id=624939583104460&ev=PageView&noscript=1"
       <input type="search" id="busca" placeholder="Buscar: roteiro, follow-up, comissão" aria-label="Buscar nas 25 ideias" />
     </label>
     <div class="filters" role="group" aria-label="Filtrar por área da agência">
-      <button type="button" data-filtro="todas" class="on">Todas</button>
       <button type="button" data-filtro="conteudo">Conteúdo</button>
       <button type="button" data-filtro="atendimento">Atendimento e vendas</button>
       <button type="button" data-filtro="propostas">Propostas e roteiros</button>
@@ -725,7 +723,7 @@ src="https://www.facebook.com/tr?id=624939583104460&ev=PageView&noscript=1"
   });
   lista.innerHTML = html;
 
-  var filtroAtual = "todas";
+  var filtroAtual = "";
   var buscaEl = document.getElementById("busca");
   var contador = document.getElementById("contador");
   var vazio = document.getElementById("vazio");
@@ -733,36 +731,51 @@ src="https://www.facebook.com/tr?id=624939583104460&ev=PageView&noscript=1"
   function aplicar(){
     var q = norm(buscaEl.value.trim());
     var vis = 0;
+    var temSelecao = !!filtroAtual || !!q;
     lista.querySelectorAll(".card").forEach(function(card){
-      var okCat = filtroAtual === "todas" || card.getAttribute("data-cat") === filtroAtual;
+      var okCat = !filtroAtual || card.getAttribute("data-cat") === filtroAtual;
       var okBusca = !q || card.getAttribute("data-busca").indexOf(q) !== -1;
-      var show = okCat && okBusca;
+      var show = temSelecao && okCat && okBusca;
       card.style.display = show ? "" : "none";
       if (show) vis++;
     });
     lista.querySelectorAll(".group").forEach(function(g){
       var algum = false;
       g.querySelectorAll(".card").forEach(function(c){ if (c.style.display !== "none") algum = true; });
+      /* CTA do diagnóstico acompanha o grupo de Atendimento: só aparece com ele visível */
+      var cta = g.querySelector(".diag-mid");
+      if (cta) cta.style.display = algum ? "" : "none";
       g.style.display = algum ? "" : "none";
     });
-    contador.innerHTML = "Mostrando <b>" + vis + " de 25</b> ideias"
-      + (filtroAtual !== "todas" ? " em " + CATS[filtroAtual] : "")
-      + (q ? " para “" + esc(buscaEl.value.trim()) + "”" : "") + ".";
-    vazio.classList.toggle("show", vis === 0);
+    if (!temSelecao) {
+      contador.innerHTML = "Escolha uma área acima para ver as ideias dela.";
+    } else {
+      contador.innerHTML = "Mostrando <b>" + vis + " de 25</b> ideias"
+        + (filtroAtual ? " em " + CATS[filtroAtual] : "")
+        + (q ? " para “" + esc(buscaEl.value.trim()) + "”" : "") + ".";
+    }
+    vazio.classList.toggle("show", temSelecao && vis === 0);
   }
   document.querySelectorAll(".filters button").forEach(function(btn){
     btn.addEventListener("click", function(){
-      document.querySelectorAll(".filters button").forEach(function(b){ b.classList.remove("on"); });
-      btn.classList.add("on");
-      filtroAtual = btn.getAttribute("data-filtro");
+      var f = btn.getAttribute("data-filtro");
+      if (filtroAtual === f) {
+        /* Tocar de novo na mesma categoria fecha e volta à escolha */
+        filtroAtual = "";
+        btn.classList.remove("on");
+      } else {
+        document.querySelectorAll(".filters button").forEach(function(b){ b.classList.remove("on"); });
+        btn.classList.add("on");
+        filtroAtual = f;
+      }
       aplicar();
     });
   });
   buscaEl.addEventListener("input", aplicar);
   document.getElementById("limpar").addEventListener("click", function(){
     buscaEl.value = "";
-    filtroAtual = "todas";
-    document.querySelectorAll(".filters button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-filtro") === "todas"); });
+    filtroAtual = "";
+    document.querySelectorAll(".filters button").forEach(function(b){ b.classList.remove("on"); });
     aplicar();
     buscaEl.focus();
   });
