@@ -23,8 +23,11 @@ export async function onRequest(context) {
     const pasta = PASTA_POR_DOMINIO[url.hostname.toLowerCase()];
     const jaEstaNaPasta =
       pasta && (url.pathname === pasta || url.pathname.startsWith(pasta + "/"));
+    const linkRastreavelGuia =
+      url.hostname.toLowerCase() === "guiamuse.ojpviaja.com.br" &&
+      url.pathname.startsWith("/r/");
 
-    if (pasta && !jaEstaNaPasta) {
+    if (pasta && !jaEstaNaPasta && !linkRastreavelGuia) {
       url.pathname = pasta + url.pathname;
       destino = new Request(url.toString(), request);
     }
