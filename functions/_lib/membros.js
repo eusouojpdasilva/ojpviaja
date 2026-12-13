@@ -383,6 +383,15 @@ async function actionRequestLink({ request, env, db, url }) {
   if (!isValidEmail(email)) {
     return jsonError(400, "invalid_email", "Informe um e-mail válido.");
   }
+  // Sem provedor configurado, não fingimos envio. A resposta é igual para
+  // qualquer e-mail e acontece antes da consulta de conta, sem vazar cadastro.
+  if (!env.RESEND_API_KEY && !isTestMode(env)) {
+    return jsonError(
+      503,
+      "email_unavailable",
+      "O acesso por e-mail está em configuração no momento. Tente novamente mais tarde ou fale com o suporte em contato@ojpviaja.com.br."
+    );
+  }
   const ip = clientIp(request);
   const [byEmail, byIp] = await Promise.all([
     rateLimitExceeded(db, "login_email", email, LOGIN_RATE_EMAIL_PER_HOUR),
@@ -427,7 +436,8 @@ async function actionRequestLink({ request, env, db, url }) {
   }
   return json({
     ok: true,
-    message: "Se este e-mail tiver acesso, enviamos um link de entrada. Confira sua caixa de entrada e o spam.",
+    message:
+      "Se este e-mail tiver acesso, o link de entrada foi solicitado. Confira sua caixa de entrada e o spam; se não chegar em alguns minutos, peça novamente ou fale com o suporte em contato@ojpviaja.com.br.",
     ...(dev || {}),
   });
 }
@@ -949,7 +959,7 @@ async function mapHeroProduct(db, env, heroProductId, heroOfferId) {
   }
   // 2) Fallback por variáveis de ambiente.
   const envMap = [
-    ["curso-muse", env.HEROSPARK_CURSO_MUSE_PRODUCT_ID, env.HEROSPARK_CURSO_MUSE_OFFER_IDS],
+    ["curso-muse", env.HEROSPARK_CURSO_MUSE_PRODUCT_ID, env.HEROSPARK_CURSO_MUSE_OFFER_ID || env.HEROSPARK_CURSO_MUSE_OFFER_IDS],
     ["comunidade-desenvolvedores", env.HEROSPARK_COMUNIDADE_PRODUCT_ID, env.HEROSPARK_COMUNIDADE_OFFER_IDS],
   ];
   for (const [slug, productId, offerIds] of envMap) {
