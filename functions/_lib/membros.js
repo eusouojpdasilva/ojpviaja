@@ -147,9 +147,15 @@ function csrfOk(request, url) {
 // Sessão / cookie
 // ---------------------------------------------------------------------------
 
+const DEFAULT_SESSION_DAYS = 90;
+const SESSION_RENEW_AFTER_MS = 24 * 60 * 60 * 1000;
+
 function sessionDays(env) {
   const n = Number(env.MEMBROS_SESSION_DAYS);
-  return Number.isFinite(n) && n > 0 ? n : 30;
+  return Number.isFinite(n) && n > 0 ? n : DEFAULT_SESSION_DAYS;
+}
+function sessionHeaders(user) {
+  return user?.refreshCookie ? { "Set-Cookie": user.refreshCookie } : {};
 }
 function cookieHeader(url, token, maxAgeSeconds) {
   const host = url.hostname.toLowerCase();
@@ -193,7 +199,7 @@ async function audit(db, userId, action, metadata) {
   }
 }
 
-async function getSessionUser(db, request) {
+async function getSessionUser(db, request, { env = {}, url = null, renew = true } = {}) {
   const token = parseCookies(request)[COOKIE_NAME];
   if (!token) return null;
   const hash = await sha256Hex(token);
@@ -206,19 +212,66 @@ async function getSessionUser(db, request) {
     )
     .bind(hash)
     .first();
-  if (!row || row.revoked_at || row.expires_at <= nowISO() || row.status !== "active") {
+  const now = nowISO();
+  if (!row || row.revoked_at || row.expires_at <= now || row.status !== "active") {
     return null;
   }
-  // last_seen no máximo 1x/hora para não escrever a cada request.
-  if (!row.last_seen_at || row.last_seen_at < isoPlus(-60 * 60 * 1000)) {
+
+  let refreshCookie = null;
+  const days = sessionDays(env);
+  const sessionMs = days * 24 * 60 * 60 * 1000;
+  const expiresAtMs = Date.parse(row.expires_at);
+  // Renova no máximo 1x/dia: quando já passou pelo menos um dia desde a
+  // emissão/última renovação, empurra a validade para 90 dias a partir do uso.
+  // Sessões antigas de 30 dias entram nessa regra no primeiro acesso válido.
+  const shouldRenew =
+    renew &&
+    url &&
+    Number.isFinite(expiresAtMs) &&
+    expiresAtMs < Date.now() + sessionMs - SESSION_RENEW_AFTER_MS;
+
+  if (shouldRenew) {
+    const renewedExpiresAt = isoPlus(sessionMs);
+    try {
+      const updated = await db
+        .prepare(
+          `UPDATE membros_sessions
+              SET expires_at = ?, last_seen_at = ?
+            WHERE id = ? AND revoked_at IS NULL AND expires_at > ? AND expires_at < ?`
+        )
+        .bind(
+          renewedExpiresAt,
+          now,
+          row.session_id,
+          now,
+          new Date(Date.now() + sessionMs - SESSION_RENEW_AFTER_MS).toISOString()
+        )
+        .run();
+      if (Number(updated?.meta?.changes || 0) === 1) {
+        refreshCookie = cookieHeader(url, token, days * 24 * 60 * 60);
+      }
+    } catch (_) {
+      // Falha de renovação não derruba um acesso ainda válido.
+    }
+  } else if (!row.last_seen_at || row.last_seen_at < isoPlus(-60 * 60 * 1000)) {
+    // last_seen no máximo 1x/hora para não escrever a cada request.
     try {
       await db
-        .prepare("UPDATE membros_sessions SET last_seen_at = ? WHERE id = ?")
-        .bind(nowISO(), row.session_id)
+        .prepare(
+          "UPDATE membros_sessions SET last_seen_at = ? WHERE id = ? AND revoked_at IS NULL AND expires_at > ?"
+        )
+        .bind(now, row.session_id, now)
         .run();
     } catch (_) {}
   }
-  return { id: row.user_id, email: row.email, name: row.name, sessionId: row.session_id };
+
+  return {
+    id: row.user_id,
+    email: row.email,
+    name: row.name,
+    sessionId: row.session_id,
+    refreshCookie,
+  };
 }
 
 async function createSession(db, env, request, url, userId) {
@@ -524,7 +577,7 @@ async function actionVerify({ request, env, db, url }) {
 async function actionLogout({ request, env, db, url }) {
   if (request.method !== "POST") return jsonError(405, "method_not_allowed", "Método não permitido.");
   if (!csrfOk(request, url)) return jsonError(403, "csrf", "Origem não permitida.");
-  const user = await getSessionUser(db, request);
+  const user = await getSessionUser(db, request, { env, url, renew: false });
   if (user) {
     await db
       .prepare("UPDATE membros_sessions SET revoked_at = ? WHERE id = ?")
@@ -539,9 +592,9 @@ async function actionLogout({ request, env, db, url }) {
 // Me / cursos / progresso
 // ---------------------------------------------------------------------------
 
-async function actionMe({ request, db }) {
+async function actionMe({ request, env, db, url }) {
   if (request.method !== "GET") return jsonError(405, "method_not_allowed", "Método não permitido.");
-  const user = await getSessionUser(db, request);
+  const user = await getSessionUser(db, request, { env, url });
   if (!user) return jsonError(401, "unauthorized", "Entre para continuar.");
   const entitlements = await activeEntitlements(db, user.id);
   return json({
@@ -553,7 +606,7 @@ async function actionMe({ request, db }) {
       starts_at: e.starts_at,
       ends_at: e.ends_at,
     })),
-  });
+  }, 200, sessionHeaders(user));
 }
 
 async function listCourses(db, userId) {
@@ -599,16 +652,16 @@ async function listCourses(db, userId) {
   return out;
 }
 
-async function actionCursos({ request, db }) {
+async function actionCursos({ request, env, db, url }) {
   if (request.method !== "GET") return jsonError(405, "method_not_allowed", "Método não permitido.");
-  const user = await getSessionUser(db, request);
+  const user = await getSessionUser(db, request, { env, url });
   if (!user) return jsonError(401, "unauthorized", "Entre para continuar.");
-  return json({ courses: await listCourses(db, user.id) });
+  return json({ courses: await listCourses(db, user.id) }, 200, sessionHeaders(user));
 }
 
-async function actionCursoDetalhe({ request, db, params }) {
+async function actionCursoDetalhe({ request, env, db, url, params }) {
   if (request.method !== "GET") return jsonError(405, "method_not_allowed", "Método não permitido.");
-  const user = await getSessionUser(db, request);
+  const user = await getSessionUser(db, request, { env, url });
   if (!user) return jsonError(401, "unauthorized", "Entre para continuar.");
   const slug = String(params.slug || "");
   const course = await db
@@ -617,7 +670,7 @@ async function actionCursoDetalhe({ request, db, params }) {
     )
     .bind(slug)
     .first();
-  if (!course) return jsonError(404, "course_not_found", "Curso não encontrado.");
+  if (!course) return jsonError(404, "course_not_found", "Curso não encontrado.", sessionHeaders(user));
   if (!(await hasCourseAccess(db, user.id, course.id))) {
     const { results: unlockers } = await db
       .prepare(
@@ -632,7 +685,8 @@ async function actionCursoDetalhe({ request, db, params }) {
         course: { slug: course.slug, title: course.title, subtitle: course.subtitle, unlocked: false },
         unlock_products: (unlockers || []).map((r) => r.slug),
       },
-      403
+      403,
+      sessionHeaders(user)
     );
   }
   const { results: modules } = await db
@@ -679,29 +733,29 @@ async function actionCursoDetalhe({ request, db, params }) {
       unlocked: true,
     },
     modules: [...byModule.values()],
-  });
+  }, 200, sessionHeaders(user));
 }
 
-async function actionProgresso({ request, db, url }) {
+async function actionProgresso({ request, env, db, url }) {
   if (request.method !== "POST") return jsonError(405, "method_not_allowed", "Método não permitido.");
   if (!csrfOk(request, url)) return jsonError(403, "csrf", "Origem não permitida.");
-  const user = await getSessionUser(db, request);
+  const user = await getSessionUser(db, request, { env, url });
   if (!user) return jsonError(401, "unauthorized", "Entre para continuar.");
   let body;
   try {
     body = await readJsonBody(request);
   } catch (_) {
-    return jsonError(400, "invalid_json", "Corpo inválido.");
+    return jsonError(400, "invalid_json", "Corpo inválido.", sessionHeaders(user));
   }
   const lessonId = String(body.lesson_id || body.lessonId || "");
-  if (!lessonId) return jsonError(400, "invalid_lesson", "Informe lesson_id.");
+  if (!lessonId) return jsonError(400, "invalid_lesson", "Informe lesson_id.", sessionHeaders(user));
   const lesson = await db
     .prepare("SELECT id, course_id FROM membros_lessons WHERE id = ? AND active = 1")
     .bind(lessonId)
     .first();
-  if (!lesson) return jsonError(404, "lesson_not_found", "Aula não encontrada.");
+  if (!lesson) return jsonError(404, "lesson_not_found", "Aula não encontrada.", sessionHeaders(user));
   if (!(await hasCourseAccess(db, user.id, lesson.course_id))) {
-    return jsonError(403, "forbidden", "Você ainda não tem acesso a este curso.");
+    return jsonError(403, "forbidden", "Você ainda não tem acesso a este curso.", sessionHeaders(user));
   }
   const existing = await db
     .prepare("SELECT completed, position_seconds FROM membros_progress WHERE user_id = ? AND lesson_id = ?")
@@ -726,7 +780,7 @@ async function actionProgresso({ request, db, url }) {
     )
     .bind(user.id, lessonId, completed ? 1 : 0, position, nowISO())
     .run();
-  return json({ ok: true, lesson_id: lessonId, completed, position_seconds: position });
+  return json({ ok: true, lesson_id: lessonId, completed, position_seconds: position }, 200, sessionHeaders(user));
 }
 
 // ---------------------------------------------------------------------------
@@ -752,11 +806,11 @@ function parseRange(header, size) {
   return { offset, length: end - offset + 1 };
 }
 
-async function actionVideo({ request, env, db, params }) {
+async function actionVideo({ request, env, db, url, params }) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return jsonError(405, "method_not_allowed", "Método não permitido.");
   }
-  const user = await getSessionUser(db, request);
+  const user = await getSessionUser(db, request, { env, url });
   if (!user) return jsonError(401, "unauthorized", "Entre para continuar.");
   const lessonId = String(params.lessonId || "");
   const lesson = await db
@@ -765,19 +819,19 @@ async function actionVideo({ request, env, db, params }) {
     )
     .bind(lessonId)
     .first();
-  if (!lesson) return jsonError(404, "lesson_not_found", "Aula não encontrada.");
+  if (!lesson) return jsonError(404, "lesson_not_found", "Aula não encontrada.", sessionHeaders(user));
   if (!(await hasCourseAccess(db, user.id, lesson.course_id))) {
-    return jsonError(403, "forbidden", "Você ainda não tem acesso a este curso.");
+    return jsonError(403, "forbidden", "Você ainda não tem acesso a este curso.", sessionHeaders(user));
   }
   if (!lesson.video_key) {
-    return jsonError(404, "video_not_available", "O vídeo desta aula ainda não foi publicado.");
+    return jsonError(404, "video_not_available", "O vídeo desta aula ainda não foi publicado.", sessionHeaders(user));
   }
   const bucket = env.MEMBROS_VIDEOS;
   if (!bucket || typeof bucket.get !== "function") {
-    return jsonError(503, "videos_not_configured", "Vídeos ainda não configurados.");
+    return jsonError(503, "videos_not_configured", "Vídeos ainda não configurados.", sessionHeaders(user));
   }
   const head = typeof bucket.head === "function" ? await bucket.head(lesson.video_key) : null;
-  if (!head) return jsonError(404, "video_not_available", "O vídeo desta aula ainda não foi publicado.");
+  if (!head) return jsonError(404, "video_not_available", "O vídeo desta aula ainda não foi publicado.", sessionHeaders(user));
   const size = Number(head.size);
   const contentType =
     lesson.video_content_type || head.httpMetadata?.contentType || "video/mp4";
@@ -785,7 +839,7 @@ async function actionVideo({ request, env, db, params }) {
   if (range === "invalid") {
     return new Response(null, {
       status: 416,
-      headers: { "Content-Range": `bytes */${size}`, ...BASE_HEADERS },
+      headers: { "Content-Range": `bytes */${size}`, ...BASE_HEADERS, ...sessionHeaders(user) },
     });
   }
   const headers = {
@@ -793,6 +847,7 @@ async function actionVideo({ request, env, db, params }) {
     "Accept-Ranges": "bytes",
     "Content-Disposition": "inline",
     ...BASE_HEADERS,
+    ...sessionHeaders(user),
   };
   if (head.etag) headers.ETag = head.etag;
   if (request.method === "HEAD") {
@@ -808,7 +863,7 @@ async function actionVideo({ request, env, db, params }) {
     ? await bucket.get(lesson.video_key, { range: { offset: range.offset, length: range.length } })
     : await bucket.get(lesson.video_key);
   if (!object || !object.body) {
-    return jsonError(404, "video_not_available", "O vídeo desta aula ainda não foi publicado.");
+    return jsonError(404, "video_not_available", "O vídeo desta aula ainda não foi publicado.", sessionHeaders(user));
   }
   headers["Content-Length"] = String(range ? range.length : size);
   if (range) {
