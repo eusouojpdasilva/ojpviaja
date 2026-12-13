@@ -13,6 +13,7 @@ const PASTA_POR_DOMINIO = {
   "guiamuse.ojpviaja.com.br": "/guiamuse",
   "aulas.ojpviaja.com.br": "/aula",
   "app.ojpviaja.com.br": "/app",
+  "muse.ojpviaja.com.br": "/app",
 };
 
 export async function onRequest(context) {
@@ -27,8 +28,15 @@ export async function onRequest(context) {
     const linkRastreavelGuia =
       url.hostname.toLowerCase() === "guiamuse.ojpviaja.com.br" &&
       url.pathname.startsWith("/r/");
+    // A API da area de membros mora em functions/api e atende em /api/* nos
+    // dois dominios (app = comunidade, muse = entrada do curso, mesma conta).
+    // Reescrever /api para /app/api tiraria a API do ar nesses dominios.
+    const host = url.hostname.toLowerCase();
+    const apiMembros =
+      (host === "app.ojpviaja.com.br" || host === "muse.ojpviaja.com.br") &&
+      (url.pathname === "/api" || url.pathname.startsWith("/api/"));
 
-    if (pasta && !jaEstaNaPasta && !linkRastreavelGuia) {
+    if (pasta && !jaEstaNaPasta && !linkRastreavelGuia && !apiMembros) {
       url.pathname = pasta + url.pathname;
       destino = new Request(url.toString(), request);
     }
