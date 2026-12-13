@@ -941,7 +941,10 @@ function extractWebhook(payload) {
     ])
   );
   const name = asId(
-    fromRoots(["customer.name", "buyer.name", "user.name", "name", "customer_name"])
+    fromRoots([
+      "customer.name", "buyer.name", "user.name", "name", "customer_name",
+      "buyer_name",
+    ])
   );
   const heroProductId = asId(
     fromRoots(["product.id", "product_id", "offer.product_id", "plan.product_id", "productId"])
@@ -953,7 +956,10 @@ function extractWebhook(payload) {
     fromRoots(["subscription.id", "subscription_id", "assinatura.id"])
   );
   const orderId = asId(
-    fromRoots(["order.id", "order_id", "transaction.id", "transaction_id", "purchase.id", "id"])
+    fromRoots([
+      "order.id", "order_id", "payment.id", "payment_id", "item_id",
+      "transaction.id", "transaction_id", "purchase.id", "id",
+    ])
   );
   const endsRaw = fromRoots([
     "current_period_end", "subscription.current_period_end", "access_until",
