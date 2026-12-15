@@ -7,11 +7,11 @@ window.baixarPacoteSkills=function(){
  window.SKILLS_PACOTE.forEach(function(f){
   var name=enc.encode(f.path),data=enc.encode(f.content),crc=crc32(data);
   var h=new DataView(new ArrayBuffer(30));
-  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(8,0x0800,true);
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);
   h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
   chunks.push(new Uint8Array(h.buffer),name,data);
   var c=new DataView(new ArrayBuffer(46));
-  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(10,0x0800,true);
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);
   c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,offset,true);
   central.push(new Uint8Array(c.buffer),name);
   offset+=30+name.length+data.length;
