@@ -567,17 +567,16 @@ html,body{overflow-x:clip}
   const AULA = new Date("2026-12-22T19:30:00-03:00").getTime();
 
   const estacoes = [
-    {t:"Post", muse:"Carrossel com o texto pronto e a cara da sua agência. Vídeo de destino feito com IA, para a semana em que você não quer gravar.", voce:"Revisa e posta."},
-    {t:"Comentário", muse:"Legenda com palavra-chave que leva o comentário para o direct, com a primeira mensagem já escrita.", voce:"Conduz a conversa."},
-    {t:"Qualificação", muse:"Perguntas para separar quem vai viajar de quem só está pesquisando preço.", voce:"Decide quem segue."},
-    {t:"Proposta", muse:"Proposta montada a partir da cotação, com a cara da agência.", voce:"Confere preço e disponibilidade e envia."},
-    {t:"Follow-up", muse:"Mensagem para cada orçamento parado, pronta antes de a cliente esfriar.", voce:"Manda na hora certa."}
+    {t:"Post", muse:"Carrossel com o texto pronto e a cara da sua agência. Vídeo de destino feito com IA, para a semana em que você não quer gravar."},
+    {t:"Comentário", muse:"Legenda com palavra-chave que leva o comentário para o direct, com a primeira mensagem já escrita."},
+    {t:"Qualificação", muse:"Perguntas para separar quem vai viajar de quem só está pesquisando preço."},
+    {t:"Proposta", muse:"Proposta montada a partir da cotação, com a cara da agência."},
+    {t:"Follow-up", muse:"Mensagem para cada orçamento parado, pronta antes de a cliente esfriar."}
   ];
   document.getElementById("indice").innerHTML = estacoes.map((e, i) => `<li data-i="${i}"><span>${i + 1}</span>${e.t}</li>`).join("");
   document.getElementById("etapas").innerHTML = estacoes.map((e, i) =>
     `<article class="etapa2" data-i="${i}"><h3>${e.t}</h3>
-     <p class="prep"><small>O Muse prepara</small>${e.muse}</p>
-     <p class="voce"><small>Você</small>${e.voce}</p></article>`).join("");
+     <p class="prep"><small>O Muse prepara</small>${e.muse}</p></article>`).join("");
 
   const itensIndice = [...document.querySelectorAll("#indice li")];
   const etapas = [...document.querySelectorAll(".etapa2")];
