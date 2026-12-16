@@ -404,6 +404,11 @@ footer .wrap{justify-content:center;text-align:center}
   .topo .pill:first-child{font-size:13.5px}
   .topo .wrap{padding-inline:12px}
 }
+
+/* Ajuste 16/12: ultima aula do ano abaixo da data, tudo no meio */
+.topo .pills{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:1px}
+.topo-ultima{flex-basis:100%;text-align:center;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);line-height:1.5}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -428,8 +433,9 @@ footer .wrap{justify-content:center;text-align:center}
 <header class="topo">
   <div class="wrap">
     <div class="pills">
-      <span class="pill"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Terça, 22/12 · 19h30 · última aula do ano</span>
+      <span class="pill"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Terça, 22/12 · 19h30</span>
       <span class="pill"><i class="dot"></i>Aula ao vivo</span>
+      <span class="topo-ultima">última aula do ano</span>
     </div>
     <div class="cont" id="cont" aria-label="Tempo até a aula">
       <div><strong id="d">00</strong><span>dias</span></div>
