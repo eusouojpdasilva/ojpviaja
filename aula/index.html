@@ -229,6 +229,172 @@ footer .lema em{color:var(--ouro-cl)}
   .linha{grid-template-columns:minmax(0,1fr);gap:8px}
 }
 @media(prefers-reduced-motion:reduce){.dot,.cena,.bicho2 img{animation:none}.cena:first-child{opacity:1}html{scroll-behavior:auto}[data-r]{opacity:1;transform:none;filter:none;transition:none}.etapa2,.indice li,.linha::after{transition:none}}
+
+/* ===== Redesenho 16/12: paleta Muse, branco e azul ===== */
+:root{color-scheme:light;
+  --navy:#0c1d3d;--navy2:#13294f;--blue:#2f5da8;--sky:#7ca6dc;--pale:#e9eff9;
+  --cream:#f7f3ea;--paper:#fffdf8;--ink2:#16233a;--muted:#5d6b82;--line2:#dbe4f1;--gold2:#e3c877;
+  --bg:var(--paper);--ink:var(--ink2);--suave:var(--muted);--fraco:var(--line2);
+  --ouro:var(--blue);--ouro-cl:var(--blue);--ouro-esc:var(--navy)}
+body{background:var(--paper);color:var(--ink2)}
+.grao{display:none}
+.g{color:var(--blue)}
+.topo{background:rgba(255,253,248,.92);border-bottom:1px solid var(--line2)}
+.pill{border-color:var(--line2);color:var(--navy);background:#fff}
+.pill:first-child{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700;font-size:14px;padding:8px 16px}
+.pill:first-child svg{stroke:var(--gold2)}
+.pill svg{stroke:var(--blue)}
+.cont strong{color:var(--navy)}
+.cont span{color:var(--muted)}
+.hero{background:radial-gradient(900px 620px at 82% 0%,rgba(124,166,220,.28),transparent 60%),radial-gradient(640px 520px at 0% 100%,rgba(233,239,249,.9),transparent 62%),var(--paper)}
+.paisagens{opacity:.16}
+.paisagens::after{background:linear-gradient(90deg,rgba(255,253,248,.97) 0%,rgba(255,253,248,.86) 46%,rgba(255,253,248,.35) 100%),linear-gradient(180deg,transparent 55%,var(--paper) 100%)}
+.data-destaque{display:inline-flex;align-items:center;gap:16px;background:var(--navy);color:#fff;border-radius:18px;padding:14px 22px 14px 16px;margin-bottom:26px;box-shadow:0 18px 40px -18px rgba(12,29,61,.55)}
+.dd-dia{font-family:var(--serif);font-style:italic;font-size:56px;line-height:.9;color:var(--gold2);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:8px 14px}
+.dd-txt{display:grid;gap:2px}
+.dd-txt b{font-size:clamp(19px,2.4vw,25px);font-weight:700;letter-spacing:-.01em;line-height:1.15}
+.dd-txt span{font-size:15px;color:#c9d8f2;font-weight:500}
+.eyebrow{color:var(--blue)}
+.eyebrow::before{background:var(--blue)}
+h1{color:var(--navy)}
+.sub{color:var(--muted)} .sub b{color:var(--ink2)}
+.apoio{color:var(--ink2)} .apoio svg{stroke:var(--blue)}
+input{background:#fff;border:1.5px solid var(--line2);color:var(--ink2)}
+input::placeholder{color:#93a2ba}
+input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(47,93,168,.14)}
+.btn{color:#fff;background:linear-gradient(180deg,#3a6dbd,var(--blue));box-shadow:0 14px 32px -12px rgba(47,93,168,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:hover{box-shadow:0 18px 38px -12px rgba(47,93,168,.75)}
+.micro{color:var(--muted)} .micro svg{stroke:var(--blue)}
+.erro{color:#c0392b}
+.retrato.foto-muse{background:var(--pale);border:1px solid var(--line2);box-shadow:0 40px 80px -34px rgba(12,29,61,.45),0 0 0 8px rgba(233,239,249,.8)}
+.retrato.foto-muse::after{background:linear-gradient(180deg,transparent 82%,rgba(12,29,61,.18))}
+.destaca input{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,93,168,.16)}
+.rotulo{color:var(--blue)} .rotulo::before{background:var(--blue)}
+.tit{color:var(--navy)}
+.sec-dores{background:var(--pale)}
+.sec-dores .linha{border-bottom-color:#ccdaf0}
+.sec-dores .dia{border-top-color:#ccdaf0}
+.hora{color:var(--blue)}
+.linha p{color:var(--muted)} .linha p b{color:var(--navy)}
+.linha::after{background:var(--blue)}
+.sec-caminho{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff}
+.sec-caminho .tit{color:#fff}
+.sec-caminho .g{color:var(--sky)}
+.sec-caminho .rotulo{color:var(--sky)} .sec-caminho .rotulo::before{background:var(--sky)}
+.sec-caminho .intro{color:#c9d8f2}
+.sec-caminho .indice{border-left-color:rgba(255,255,255,.18)}
+.sec-caminho .indice li{color:rgba(255,255,255,.45)}
+.sec-caminho .indice li.on{color:#fff}
+.sec-caminho .indice li::before{background:var(--gold2)}
+.sec-caminho .indice li span{color:var(--gold2)}
+.sec-caminho .legenda{color:#c9d8f2} .sec-caminho .legenda em{color:var(--gold2)}
+.etapa2 h3{color:var(--sky)}
+.etapa2 .prep{color:#fff}
+.etapa2 .prep small,.etapa2 .voce small{color:#a9c2e8}
+.etapa2 .voce{border-top-color:rgba(255,255,255,.18);color:#e9eff9}
+.rodape-caminho{border-top-color:rgba(255,255,255,.18)}
+.rodape-caminho p{color:#c9d8f2} .rodape-caminho p b{color:#fff}
+.fecha{color:#fff} .fecha em{color:var(--gold2)}
+.sec-quem{background:var(--paper)}
+.sou .foto{border:1px solid var(--line2);box-shadow:0 34px 70px -34px rgba(12,29,61,.4);background:var(--pale)}
+.sou .foto::after{background:linear-gradient(180deg,transparent 58%,rgba(12,29,61,.72))}
+.selo{color:#fff} .selo b{color:var(--gold2)}
+.nome{color:var(--navy)}
+.sou .txt p{color:var(--muted)} .sou .txt p b{color:var(--ink2)}
+.citacao{color:var(--navy)} .citacao::before{background:var(--blue)}
+.final{background:radial-gradient(720px 540px at 80% 50%,rgba(124,166,220,.35),transparent 62%),linear-gradient(180deg,var(--navy2),var(--navy) 65%);color:#fff}
+.final::before{background:linear-gradient(90deg,transparent,rgba(124,166,220,.7),transparent)}
+.final .tit{color:#fff} .final .g{color:var(--sky)}
+.final .rotulo{color:var(--gold2)} .final .rotulo::before{background:var(--gold2)}
+.final p.t{color:#c9d8f2} .final p.t b{color:#fff}
+.final .btn{background:linear-gradient(180deg,#f0d896,var(--gold2));color:var(--navy);box-shadow:0 16px 36px -14px rgba(227,200,119,.7)}
+.final .micro{color:#c9d8f2} .final .micro svg{stroke:var(--gold2)}
+.bicho2 img{filter:drop-shadow(0 40px 50px rgba(0,0,0,.45))}
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14);color:#c9d8f2}
+footer .lema{color:#fff} footer .lema em{color:var(--gold2)}
+.modal{background:rgba(12,29,61,.55)}
+.modal .caixa{background:#fff;border:1px solid var(--line2);box-shadow:0 40px 80px -24px rgba(12,29,61,.55)}
+.modal h3{color:var(--navy)} .modal p{color:var(--muted)} .modal p b{color:var(--ink2)}
+.anel3 .f{stroke:var(--line2)} .anel3 .p{stroke:var(--blue)} .anel3 b{color:var(--navy)}
+.modal a{color:var(--blue)}
+.ok{border-color:var(--line2);background:var(--pale)} .ok h3{color:var(--navy)} .ok p{color:var(--muted)}
+@media(max-width:600px){
+  .data-destaque{width:100%;padding:12px 16px 12px 12px;gap:13px}
+  .dd-dia{font-size:44px;padding:6px 11px}
+  .topo .wrap{justify-content:space-between}
+  .cont{gap:9px}.cont strong{font-size:16px}
+}
+
+/* ===== Ajuste 16/12: centro, sem caixas ===== */
+.topo .wrap{justify-content:center;flex-direction:column;gap:2px;padding-block:10px 8px;text-align:center}
+.pills{justify-content:center}
+.pill,.pill:first-child{background:none;border:0;color:var(--navy);font-size:15px;font-weight:700;letter-spacing:.02em;padding:2px 4px}
+.pill:first-child svg{stroke:var(--blue)}
+.pill:nth-child(2){color:var(--blue);font-weight:600}
+.cont{justify-content:center;gap:18px}
+.cont strong{font-size:19px;color:var(--blue)}
+.hero .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding-block:clamp(36px,6vw,72px)}
+.caixa-form{display:grid;justify-items:center;max-width:760px}
+.data-destaque{display:flex;align-items:center;gap:22px;width:min(620px,100%);background:none;box-shadow:none;border-radius:0;padding:0;margin-bottom:30px;color:var(--navy)}
+.dd-linha{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--sky))}
+.dd-linha:last-child{background:linear-gradient(90deg,var(--sky),transparent)}
+.dd-txt{display:flex;align-items:center;gap:16px;text-align:left}
+.dd-num{font-family:var(--serif);font-style:italic;font-size:clamp(58px,9vw,84px);line-height:.85;color:var(--blue);letter-spacing:-.02em}
+.dd-num em{font-size:.52em;color:var(--sky)}
+.dd-info{display:grid;gap:3px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dd-info b{font-size:clamp(17px,2.6vw,21px);letter-spacing:.02em;text-transform:none;color:var(--navy);font-weight:700}
+.eyebrow{justify-content:center}
+.eyebrow::after{content:"";width:28px;height:1px;background:var(--blue)}
+h1{max-width:820px}
+.sub,.apoio{margin-inline:auto}
+.apoio{justify-content:center;text-align:left}
+form{width:min(460px,100%);margin-inline:auto}
+.micro{justify-content:center}
+.palco{justify-self:center;width:min(520px,100%)}
+.rotulo{justify-content:center}
+.rotulo::after{content:"";width:28px;height:1px;background:var(--blue)}
+.sec-caminho .rotulo::after{background:var(--sky)}
+.final .rotulo::after{background:var(--gold2)}
+.tit,.intro{margin-inline:auto;text-align:center}
+.dia{max-width:820px;margin-inline:auto}
+.linha{grid-template-columns:minmax(0,1fr);gap:6px;text-align:center;justify-items:center}
+.linha::after{left:50%;transform:translateX(-50%)}
+.caminho{grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto;text-align:center}
+.fixo{position:static}
+.indice{border-left:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.indice li{padding:6px 2px}
+.indice li::before{left:0;right:0;top:auto;bottom:0;width:auto;height:2px;transform:scaleX(0);transform-origin:center}
+.indice li.on::before{transform:scaleX(1)}
+.legenda{text-align:center}
+.etapa2{min-height:0;padding:40px 0;align-items:center;text-align:center;opacity:1}
+.etapa2 .prep,.etapa2 .voce{margin-inline:auto}
+.rodape-caminho{grid-template-columns:minmax(0,1fr);text-align:center}
+.rodape-caminho span{display:none}
+.fecha{margin-inline:auto;text-align:center}
+.sou{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.sou .foto{width:min(460px,100%)}
+.sou .txt{display:grid;justify-items:center}
+.sou .txt p{margin-inline:auto}
+.citacao::before{margin-inline:auto}
+.final .wrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.final .txt{display:grid;justify-items:center;padding-bottom:8px}
+.final p.t{margin-inline:auto}
+.final .chama{margin-inline:auto}
+.bicho2{order:2}
+footer .wrap{justify-content:center;text-align:center}
+@media(max-width:600px){
+  .topo .wrap{flex-direction:column}
+  .data-destaque{gap:14px}
+  .dd-txt{gap:12px}
+  .cont{gap:14px}
+}
+
+.data-destaque .dd-num{font-family:var(--serif);font-style:italic;font-size:clamp(62px,10vw,88px);line-height:.85;color:var(--blue)}
+.data-destaque .dd-num em{font-size:.5em;color:var(--sky)}
+.data-destaque .dd-info{font-size:14px;color:var(--muted)}
+.data-destaque .dd-info b{color:var(--navy)}
+
+.data-destaque .dd-ultima{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:700}
 </style>
 </head>
 <body>
@@ -253,7 +419,7 @@ footer .lema em{color:var(--ouro-cl)}
 <header class="topo">
   <div class="wrap">
     <div class="pills">
-      <span class="pill"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Terça, 22/12 · 19h30</span>
+      <span class="pill"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Terça, 22/12 · 19h30 · última aula do ano</span>
       <span class="pill"><i class="dot"></i>Aula ao vivo</span>
     </div>
     <div class="cont" id="cont" aria-label="Tempo até a aula">
@@ -273,7 +439,12 @@ footer .lema em{color:var(--ouro-cl)}
   </div>
   <div class="wrap">
     <div class="caixa-form">
-      <p class="eyebrow">Aula ao vivo · Muse para Agentes de Viagens</p>
+      <div class="data-destaque" aria-label="Data da aula: terça, 22 de dezembro, às 19h30">
+        <span class="dd-linha" aria-hidden="true"></span>
+        <p class="dd-txt"><span class="dd-num">22<em>/12</em></span><span class="dd-info">terça-feira<b>às 19h30 · ao vivo</b><span class="dd-ultima">última aula do ano</span></span></p>
+        <span class="dd-linha" aria-hidden="true"></span>
+      </div>
+      <p class="eyebrow">Muse para Agentes de Viagens</p>
       <h1>Do post ao follow-up: <span class="g">o Muse dentro da sua rotina de vendas</span> na sua agência de viagens</h1>
       <p class="sub">No dia 22/12, eu abro a tela e mostro o caminho de um pedido de viagem dentro da agência: <b>o post que atrai, o comentário que chega no direct, a qualificação, a proposta e o follow-up.</b> Em cada etapa, o Muse prepara o rascunho. Você revisa, decide e envia.</p>
       <p class="apoio"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Você continua atendendo e vendendo. O Muse prepara, organiza e escreve os rascunhos.</p>
@@ -282,7 +453,7 @@ footer .lema em{color:var(--ouro-cl)}
         <div class="campo"><label class="sr" hidden for="w1">Seu WhatsApp com DDD</label><input id="w1" name="whatsapp" placeholder="Seu WhatsApp com DDD" inputmode="tel" autocomplete="tel" required></div>
         <p class="erro" role="alert"></p>
         <button class="btn" type="submit">Quero entrar no grupo <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
-        <p class="micro"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>É por lá que eu envio o acesso à aula e os avisos importantes.</p>
+        <p class="micro"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg>Não enviamos spam e seus dados estão seguros. É por lá que eu envio o acesso à aula e os avisos importantes.</p>
       </form>
     </div>
 
@@ -294,7 +465,7 @@ footer .lema em{color:var(--ouro-cl)}
   </div>
 </section>
 
-<section class="band">
+<section class="band sec-dores">
   <div class="wrap">
     <p class="rotulo" data-r>Um dia comum na agência</p>
     <h2 class="tit" data-r>Se a sua semana se parece com isso, <span class="g">a aula é para você</span></h2>
@@ -308,7 +479,7 @@ footer .lema em{color:var(--ouro-cl)}
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band sec-caminho">
   <div class="wrap">
     <p class="rotulo" data-r>Na tela, ao vivo</p>
     <h2 class="tit" data-r>O que você vai ver o Muse <span class="g">preparar na aula</span></h2>
@@ -328,7 +499,7 @@ footer .lema em{color:var(--ouro-cl)}
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="quem-sou">
+<section class="band sec-quem" id="quem-sou">
   <div class="wrap sou">
     <div class="foto" data-r>
       <img src="joao-paulo.webp" alt="João Paulo num café, olhando pela janela" width="880" height="1100" loading="lazy">
