@@ -421,17 +421,17 @@ details.transc p{color:var(--muted);font-size:.94rem}
         <div class="view on" id="view-home">
           <div class="view-head">
             <h2 id="greeting">Boa noite, Camila</h2>
-            <p>Você parou na Etapa 4. Falta pouco para a automação da sua agência começar a qualificar quem comenta nos seus posts.</p>
+            <p id="greetingSub">Você parou na Etapa 4. Falta pouco para a automação da sua agência começar a qualificar quem comenta nos seus posts.</p>
           </div>
           <div class="continue-card">
             <div>
-              <span class="tag accent">Continuar de onde parou</span>
-              <h3 style="margin-top:12px">Automação no Instagram: palavras-chave e DM</h3>
-              <p>Etapa 4 · Aula 1 de 2 · 27 min · Configure a palavra-chave do seu conteúdo e a mensagem que o lead recebe.</p>
+              <span class="tag accent" id="continueTag">Continuar de onde parou</span>
+              <h3 style="margin-top:12px" id="continueTitle">Automação no Instagram: palavras-chave e DM</h3>
+              <p id="continueDesc">Etapa 4 · Aula 1 de 2 · 27 min · Configure a palavra-chave do seu conteúdo e a mensagem que o lead recebe.</p>
               <div class="progressbar" style="margin-top:16px;max-width:420px"><i id="homeBar" style="width:21%"></i></div>
               <p class="mini" style="color:#A9BBD9;margin-top:8px"><span id="homePct">3 de 14 aulas concluídas · 21%</span></p>
             </div>
-            <button class="play-disc" data-open-lesson="7" aria-label="Continuar aula"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
+            <button class="play-disc" id="continueBtn" data-open-lesson="7" aria-label="Continuar aula"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>
           </div>
 
           <div class="stat-row mt">
@@ -1038,6 +1038,26 @@ function refreshProgress(){
   var sa=document.getElementById('statAulas');if(sa)sa.textContent=d+'/'+AULAS.length;
   var agDone=Object.keys(state.ag).filter(function(k){return state.ag[k]==='done'}).length;
   var se=document.getElementById('statEntregas');if(se)se.textContent=agDone+'/8';
+
+  var next=AULAS.filter(function(a){return !state.done[a.id]})[0]||AULAS[AULAS.length-1];
+  var gs=document.getElementById('greetingSub'),ct=document.getElementById('continueTag'),
+      cti=document.getElementById('continueTitle'),cd=document.getElementById('continueDesc'),
+      cb=document.getElementById('continueBtn');
+  if(gs&&ct&&cti&&cd&&cb){
+    if(d===0){
+      gs.textContent='Bem-vinda ao curso. As aulas começarão a ser divulgadas a partir do dia 18 de dezembro. Comece pela Etapa 1 quando a primeira aula estiver no ar.';
+      ct.textContent='Comece por aqui';
+    }else if(d>=AULAS.length){
+      gs.textContent='Você concluiu todas as aulas do curso. Parabéns pelo caminho feito.';
+      ct.textContent='Curso concluído';
+    }else{
+      gs.textContent='Você parou na Etapa '+next.etapa+'. Continue de onde parou, no seu ritmo.';
+      ct.textContent='Continuar de onde parou';
+    }
+    cti.textContent=next.titulo;
+    cd.textContent='Etapa '+next.etapa+' · '+next.dur;
+    cb.setAttribute('data-open-lesson',next.id);
+  }
   renderEtapas();renderAgencia();
 }
 
