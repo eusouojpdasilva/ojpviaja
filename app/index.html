@@ -1156,6 +1156,7 @@ function renderMateriais(a){
 var currentLesson=null;
 function openLesson(id){
   var a=AULAS.filter(function(x){return x.id===id})[0];if(!a)return;currentLesson=a;membrosResetPlayer();
+  var av=document.getElementById('videoAviso');if(av)av.classList.toggle('hidden',!!membros.videoByLesson[id]);
   var et=ETAPAS[a.etapa-1];
   document.getElementById('crumbAula').textContent=a.titulo;
   document.getElementById('aulaEtapa').textContent='Etapa '+a.etapa+' · '+et.titulo;
