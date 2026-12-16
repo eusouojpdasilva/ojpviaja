@@ -224,6 +224,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .player{background:#0A1730;border:1px solid var(--line);border-radius:20px;aspect-ratio:16/9;display:grid;place-items:center;position:relative;overflow:hidden;color:#F2EFE0}
 .player::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 70% 20%,rgba(124,166,220,.20),transparent 60%)}
 .player-inner{position:relative;z-index:1;text-align:center;padding:20px}
+.video-aviso{margin-top:14px;background:#e9eff9;border:1px solid #dbe4f1;color:#0c1d3d;border-radius:16px;padding:16px 20px;font-weight:700;text-align:center;font-size:1.02rem}
 .player-inner p{color:#A9BBD9;font-size:.9rem;margin:12px 0 0}
 .aula-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
 .prompt-box{background:var(--panel);color:#DCE7F5;border-radius:14px;padding:18px;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace;line-height:1.6}
@@ -541,6 +542,7 @@ details.transc p{color:var(--muted);font-size:.94rem}
               <p id="playerNote">O vídeo desta aula entra aqui na próxima etapa do projeto.<br>A estrutura de exibição já está pronta para receber a hospedagem definitiva.</p>
             </div>
           </div>
+          <div class="video-aviso" id="videoAviso">As aulas começarão a ser divulgadas a partir do dia 18 de dezembro.</div>
           <div class="aula-grid mt">
             <div class="stack">
               <div>
@@ -928,7 +930,7 @@ function membrosResetPlayer(){
   var box=document.getElementById('playerBox'),inner=document.getElementById('playerInner');
   if(!box||!inner)return;
   var v=box.querySelector('video');if(v)v.remove();
-  inner.classList.remove('hidden');
+  inner.classList.remove('hidden');var av=document.getElementById('videoAviso');if(av)av.classList.remove('hidden');
   var note=document.getElementById('playerNote');
   if(note){if(MEMBROS_PLAYER_NOTE===null)MEMBROS_PLAYER_NOTE=note.innerHTML;note.innerHTML=MEMBROS_PLAYER_NOTE;}
 }
@@ -947,7 +949,7 @@ function membrosPlayVideo(){
     v.controls=true;v.autoplay=true;v.playsInline=true;v.src=url;
     v.style.cssText='position:absolute;inset:0;width:100%;height:100%;background:#000';
     v.addEventListener('error',function(){membrosResetPlayer();document.getElementById('playerNote').textContent='Não foi possível carregar o vídeo agora. Tente de novo em instantes.';});
-    inner.classList.add('hidden');box.appendChild(v);
+    inner.classList.add('hidden');var av=document.getElementById('videoAviso');if(av)av.classList.add('hidden');box.appendChild(v);
     var p=v.play();if(p&&p.catch)p.catch(function(){});
   }
   var pronta=membros.videoByLesson[aulaId];
