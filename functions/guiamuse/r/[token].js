@@ -51,6 +51,8 @@ export async function onRequest(context) {
     destino.searchParams.set("utm_content", "ojpviaja");
   }
 
+  if (TOKEN_RE.test(token)) destino.searchParams.set("tk", token);
+
   const userAgent = request.headers.get("user-agent") || "";
   const purpose =
     request.headers.get("purpose") ||

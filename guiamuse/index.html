@@ -262,6 +262,7 @@ document.querySelectorAll('[data-copy]').forEach(function(btn){
     var q=new URLSearchParams(location.search),utms=[];
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(q.get(k))utms.push(k+'='+q.get(k))});
     var origem='Guia Primeiros Passos Muse, pagina do guia'+(utms.length?' | '+utms.join(' '):'');
+    var tk=q.get('tk');if(tk&&/^[A-Za-z0-9_-]{16,80}$/.test(tk))origem+=' | tk='+tk;
     var params=new URLSearchParams();
     params.append('entry.1044337734',n);
     params.append('entry.516304271',whats.value.trim());

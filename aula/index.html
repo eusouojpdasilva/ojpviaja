@@ -645,6 +645,7 @@ html,body{overflow-x:clip}
     const q = new URLSearchParams(location.search);
     let origem = "Aula 22/12, pagina da aula";
     ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(k => { if (q.get(k)) origem += " | " + k + "=" + q.get(k); });
+    const tk = q.get("tk"); if (tk && /^[A-Za-z0-9_-]{16,80}$/.test(tk)) origem += " | tk=" + tk;
     const dados = new URLSearchParams();
     dados.append("entry.1044337734", nome);
     dados.append("entry.516304271", zap);
