@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antes da aula de amanhã: me conta quem é você | O JP Viaja</title>
-<meta name="description" content="9 perguntas rápidas para o João ajustar a aula de amanhã ao perfil de quem vai assistir. No final, você recebe a skill do radar semanal de temas.">
-<meta property="og:title" content="Antes da aula de amanhã: me conta quem é você">
+<title>Antes da aula de 22/12: me conta quem é você | O JP Viaja</title>
+<meta name="description" content="9 perguntas rápidas para o João ajustar a aula de 22/12 ao perfil de quem vai assistir. No final, você recebe a skill do radar semanal de temas.">
+<meta property="og:title" content="Antes da aula de 22/12: me conta quem é você">
 <meta property="og:description" content="9 perguntas rápidas. No final, a skill do radar semanal de temas para usar já.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
@@ -62,7 +62,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 24px 30px
 <body>
 <header class="topo">
   <div class="marca">O JP Viaja</div>
-  <div class="quando">Aula ao vivo amanhã, 22/12, às 19h30</div>
+  <div class="quando">Aula ao vivo dia 22/12, às 19h30</div>
 </header>
 <div class="progresso"><div id="barra"></div></div>
 <main id="app"></main>
@@ -76,7 +76,7 @@ var PERGUNTAS=[
  {id:"clientes",q:"De onde vem a maioria dos seus clientes?",ops:["Indicação","Instagram","Anúncio","Base e WhatsApp","Quase ninguém chega"]},
  {id:"trava",q:"Hoje, o que mais trava sua operação?",ops:["Postar com constância","Responder e qualificar quem chama","Montar proposta e roteiro","Fazer follow-up","Captar cliente novo"]},
  {id:"muse",q:"Como está seu uso do Muse?",ops:["Nunca usei","Estou testando","Uso toda semana","Já tenho algo rodando sozinho"]},
- {id:"amanha",q:"Amanhã você quer sair da aula sabendo:",ops:["Criar a influencer","Montar o aplicativo de roteiro","Os dois","O sistema completo na agência"]}
+ {id:"amanha",q:"Você quer sair da aula de 22/12 sabendo:",ops:["Criar a influencer","Montar o aplicativo de roteiro","Os dois","O sistema completo na agência"]}
 ];
 var respostas={}, atual=-1, total=PERGUNTAS.length+1;
 var app=document.getElementById("app"), barra=document.getElementById("barra");
@@ -86,7 +86,7 @@ function mostrar(html){app.innerHTML=html;progresso();window.scrollTo(0,0)}
 function abertura(){
  atual=-1;
  mostrar('<section class="tela ativa"><p class="passo">Quiz rápido</p>'+
- '<h1>Antes da aula de amanhã: me conta quem é você</h1>'+
+ '<h1>Antes da aula de 22/12: me conta quem é você</h1>'+
  '<p class="sub">São 9 perguntas rápidas para eu ajustar a aula ao perfil de quem vai assistir. Leva menos de 2 minutos.</p>'+
  '<p class="sub">E no final você sai com presente: a <strong>skill do radar semanal de temas</strong>, a mesma que eu uso para nunca travar na hora de postar.</p>'+
  '<p class="sub">Toda semana ela pesquisa o que está em alta no seu nicho, cruza com as ofertas da sua agência e monta sua pauta de temas pronta para aprovar. Você para de encarar a tela em branco e começa a semana sabendo o que postar.</p>'+
@@ -128,7 +128,7 @@ function etapaWhats(){
  atual=total;
  var rotulos={perfil:"Hoje sou",tempo:"Tempo de mercado",vende:"O que mais vendo",faturamento:"Faturamento mensal",clientes:"Clientes vêm de",trava:"O que mais trava",muse:"Uso do Muse",amanha:"Quero sair da aula sabendo"};
  var linhas=PERGUNTAS.map(function(p){return rotulos[p.id]+": "+(respostas[p.id]||"")}).join("\n");
- var msg="Oi João, respondi o quiz da aula de amanhã.\n\n"+linhas+"\n\nMeu recado: "+respostas.comentario;
+ var msg="Oi João, respondi o quiz da aula de 22/12.\n\n"+linhas+"\n\nMeu recado: "+respostas.comentario;
  var href="https://wa.me/5561981784728?text="+encodeURIComponent(msg);
  mostrar('<section class="tela ativa"><p class="passo">Seu recado</p>'+
  '<h2>Quer me mandar isso no WhatsApp?</h2>'+
@@ -146,7 +146,7 @@ function final(){
  '<button class="btn claro" onclick="baixar()">Baixar a skill do radar</button><br>'+
  '<div class="pedido" id="pedido">'+esc(PEDIDO)+'</div>'+
  '<button class="btn copiar" id="copiar" onclick="copiar()">Copiar o pedido de instalação</button>'+
- '<p style="margin-top:30px">Te vejo amanhã, 22/12, às 19h30.</p>'+
+ '<p style="margin-top:30px">Te vejo na aula, dia 22/12, às 19h30.</p>'+
  '</div></section>');
 }
 function baixar(){
