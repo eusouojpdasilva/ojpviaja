@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes da aula de amanhã: me conta quem é você | O JP Viaja</title>
+<meta name="description" content="9 perguntas rápidas para o João ajustar a aula de amanhã ao perfil de quem vai assistir. No final, você recebe a skill do radar semanal de temas.">
+<meta property="og:title" content="Antes da aula de amanhã: me conta quem é você">
+<meta property="og:description" content="9 perguntas rápidas. No final, a skill do radar semanal de temas para usar já.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c1d3d;--navy2:#13294f;--blue:#2f5da8;--sky:#7ca6dc;--pale:#e9eff9;--cream:#f7f3ea;--paper:#fffdf8;--ink:#16233a;--muted:#5d6b82;--line:#dbe4f1;--gold:#e3c877}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:clip}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100svh;display:flex;flex-direction:column}
+.topo{background:var(--navy);color:#fff;text-align:center;padding:18px 24px 16px}
+.topo .marca{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase}
+.topo .quando{color:var(--sky);font-size:.85rem;margin-top:4px;font-weight:600}
+.progresso{height:6px;background:var(--pale)}
+.progresso div{height:100%;width:0;background:var(--blue);transition:width .35s ease}
+main{flex:1;width:100%;max-width:680px;margin:0 auto;padding:40px 28px 56px;display:flex;flex-direction:column}
+.tela{display:none;flex-direction:column;flex:1}
+.tela.ativa{display:flex;animation:sobe .3s ease}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2{font-family:Montserrat,sans-serif;text-align:center;line-height:1.18;color:var(--navy)}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:800}
+h2{font-size:clamp(1.35rem,5vw,1.8rem);font-weight:700}
+.sub{text-align:center;color:var(--muted);font-size:1.05rem;line-height:1.6;margin:18px auto 0;max-width:52ch}
+.passo{text-align:center;color:var(--blue);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.opcoes{margin-top:34px;display:flex;flex-direction:column;gap:12px}
+.opcao{font:inherit;font-size:1.05rem;font-weight:600;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:18px 20px;cursor:pointer;transition:border-color .15s,background .15s;width:100%}
+.opcao:hover,.opcao:focus-visible{border-color:var(--blue);background:var(--pale);outline:none}
+.opcao.sel{border-color:var(--blue);background:var(--pale)}
+.btn{font:inherit;font-weight:700;font-size:1.05rem;background:var(--blue);color:#fff;border:none;border-radius:999px;padding:17px 38px;cursor:pointer;align-self:center;margin-top:36px;transition:background .15s;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{background:var(--navy2)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.claro{background:#fff;color:var(--navy)}
+.voltar{align-self:center;margin-top:22px;background:none;border:none;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;padding:8px}
+.voltar:hover{color:var(--blue)}
+textarea,input[type=text],input[type=tel]{font:inherit;font-size:1.05rem;width:100%;border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--blue)}
+label{display:block;font-weight:600;margin-top:22px;color:var(--navy)}
+.opcional{text-align:center;color:var(--muted);font-size:.92rem;margin-top:10px}
+.final{background:var(--navy);color:#fff;border-radius:24px;padding:44px 30px;text-align:center;margin-top:8px}
+.final h2{color:#fff}
+.final p{color:#cfdcf2;line-height:1.65;margin:16px auto 0;max-width:50ch}
+.final .btn{margin-top:28px}
+.copiar{background:transparent;color:#fff;border:2px solid var(--sky)}
+.copiar:hover{background:var(--navy2)}
+.pedido{background:var(--navy2);border-radius:14px;padding:18px;margin-top:26px;text-align:left;font-size:.95rem;line-height:1.6;color:#e6edf9;white-space:pre-wrap;word-break:break-word}
+.aviso{text-align:center;color:var(--muted);font-size:.9rem;margin-top:26px;line-height:1.55}
+.erro{display:none;text-align:center;color:#b3261e;font-weight:600;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 24px 30px}
+@media(max-width:480px){main{padding:32px 22px 48px}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">O JP Viaja</div>
+  <div class="quando">Aula ao vivo amanhã, 22/12, às 19h30</div>
+</header>
+<div class="progresso"><div id="barra"></div></div>
+<main id="app"></main>
+<footer>Suas respostas vão só para o João preparar a aula. Nada de spam.</footer>
+<script>
+var PERGUNTAS=[
+ {id:"perfil",q:"Hoje você é:",ops:["Trabalho por conta própria","Tenho agência com equipe","Trabalho numa agência","Estou começando, ainda sem vendas"]},
+ {id:"tempo",q:"Há quanto tempo você está no mercado de viagens?",ops:["Menos de 6 meses","De 6 meses a 2 anos","De 2 a 5 anos","De 5 a 10 anos","Mais de 10 anos"]},
+ {id:"vende",q:"O que você mais vende hoje?",ops:["Pacotes fechados","Roteiros personalizados","Grupos","Passagem e hospedagem avulsa"]},
+ {id:"faturamento",q:"Em média, quanto sua operação fatura por mês?",ops:["Até R$ 5 mil","De R$ 5 a 15 mil","De R$ 15 a 30 mil","De R$ 30 a 60 mil","Acima de R$ 60 mil","Prefiro não dizer"]},
+ {id:"clientes",q:"De onde vem a maioria dos seus clientes?",ops:["Indicação","Instagram","Anúncio","Base e WhatsApp","Quase ninguém chega"]},
+ {id:"trava",q:"Hoje, o que mais trava sua operação?",ops:["Postar com constância","Responder e qualificar quem chama","Montar proposta e roteiro","Fazer follow-up","Captar cliente novo"]},
+ {id:"muse",q:"Como está seu uso do Muse?",ops:["Nunca usei","Estou testando","Uso toda semana","Já tenho algo rodando sozinho"]},
+ {id:"amanha",q:"Amanhã você quer sair da aula sabendo:",ops:["Criar a influencer","Montar o aplicativo de roteiro","Os dois","O sistema completo na agência"]}
+];
+var respostas={}, atual=-1, total=PERGUNTAS.length+2;
+var app=document.getElementById("app"), barra=document.getElementById("barra");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function progresso(){barra.style.width=Math.round(Math.max(atual+1,0)/total*100)+"%"}
+function mostrar(html){app.innerHTML=html;progresso();window.scrollTo(0,0)}
+function abertura(){
+ atual=-1;
+ mostrar('<section class="tela ativa"><p class="passo">Quiz rápido</p>'+
+ '<h1>Antes da aula de amanhã: me conta quem é você</h1>'+
+ '<p class="sub">São 9 perguntas rápidas para eu ajustar a aula ao perfil de quem vai assistir. Leva menos de 2 minutos.</p>'+
+ '<p class="sub">No final, você recebe a skill do radar semanal de temas para usar já na sua agência.</p>'+
+ '<button class="btn" onclick="pergunta(0)">Começar</button></section>');
+}
+function pergunta(i){
+ atual=i;var p=PERGUNTAS[i];
+ var ops=p.ops.map(function(o){return '<button class="opcao'+(respostas[p.id]===o?" sel":"")+'" onclick="responder('+i+',this)">'+esc(o)+'</button>'}).join("");
+ mostrar('<section class="tela ativa"><p class="passo">Pergunta '+(i+1)+' de 9</p><h2>'+esc(p.q)+'</h2>'+
+ '<div class="opcoes">'+ops+'</div>'+
+ '<button class="voltar" onclick="'+(i===0?"abertura()":"pergunta("+(i-1)+")")+'">Voltar</button></section>');
+}
+function responder(i,btn){
+ respostas[PERGUNTAS[i].id]=btn.textContent;
+ btn.classList.add("sel");
+ setTimeout(function(){ i+1<PERGUNTAS.length?pergunta(i+1):aberta(); },180);
+}
+function aberta(){
+ atual=PERGUNTAS.length;
+ mostrar('<section class="tela ativa"><p class="passo">Pergunta 9 de 9</p>'+
+ '<h2>Quer me deixar algum comentário, sugestão ou dúvida para amanhã?</h2>'+
+ '<p class="opcional">Opcional. Pode pular se preferir.</p>'+
+ '<textarea id="comentario" placeholder="Escreva aqui...">'+esc(respostas.comentario||"")+'</textarea>'+
+ '<button class="btn" onclick="contato()">Continuar</button>'+
+ '<button class="voltar" onclick="pergunta('+(PERGUNTAS.length-1)+')">Voltar</button></section>');
+}
+function contato(){
+ var c=document.getElementById("comentario"); if(c)respostas.comentario=c.value.trim();
+ atual=PERGUNTAS.length+1;
+ mostrar('<section class="tela ativa"><p class="passo">Quase lá</p>'+
+ '<h2>Quer receber a skill também no WhatsApp?</h2>'+
+ '<p class="sub">Opcional. Se preferir, pule e baixe a skill na próxima tela.</p>'+
+ '<label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name" placeholder="Como posso te chamar">'+
+ '<label for="whats">Seu WhatsApp com DDD</label><input type="tel" id="whats" autocomplete="tel" placeholder="(00) 00000-0000">'+
+ '<button class="btn" id="enviar" onclick="enviar()">Enviar e receber a skill</button>'+
+ '<p class="erro" id="erro">Não consegui enviar agora. Confira sua conexão e tente de novo.</p>'+
+ '<button class="voltar" onclick="aberta()">Voltar</button></section>');
+}
+function enviar(){
+ var btn=document.getElementById("enviar");btn.disabled=true;btn.textContent="Enviando...";
+ var payload={respostas:respostas,nome:document.getElementById("nome").value.trim(),whatsapp:document.getElementById("whats").value.trim()};
+ fetch("/api/quiz/respostas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+ .then(function(r){if(!r.ok)throw new Error(r.status);final()})
+ .catch(function(){btn.disabled=false;btn.textContent="Enviar e receber a skill";document.getElementById("erro").style.display="block"});
+}
+var PEDIDO="Adicione as skills deste zip. Depois de instalar, use a skill do radar semanal de temas: me peça as referências e ofertas da minha agência e monte minha pauta semanal de temas para aprovação.";
+function final(){
+ atual=total;
+ mostrar('<section class="tela ativa"><div class="final">'+
+ '<p class="passo" style="color:var(--gold)">Pronto</p>'+
+ '<h2>Obrigado. Sua skill está aqui.</h2>'+
+ '<p>Baixe o pacote da skill do radar semanal de temas, abra uma conversa no Muse, anexe o zip e cole o pedido abaixo. O radar pesquisa temas em alta do seu nicho e entrega a pauta da semana para você aprovar.</p>'+
+ '<button class="btn claro" onclick="baixar()">Baixar a skill do radar</button><br>'+
+ '<div class="pedido" id="pedido">'+esc(PEDIDO)+'</div>'+
+ '<button class="btn copiar" id="copiar" onclick="copiar()">Copiar o pedido de instalação</button>'+
+ '<p style="margin-top:30px">Te vejo amanhã, 22/12, às 19h30.</p>'+
+ '</div></section>');
+}
+function baixar(){
+ var bin=atob(ZIP_B64),bytes=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([bytes],{type:"application/zip"}));
+ a.download="skill-radar-semanal-de-temas.zip";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+}
+function copiar(){
+ var b=document.getElementById("copiar");
+ function ok(){b.textContent="Pedido copiado"}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(PEDIDO).then(ok)}
+ else{var t=document.createElement("textarea");t.value=PEDIDO;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();ok()}
+}
+var ZIP_B64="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";
+abertura();
+</script>
+</body>
+</html>
