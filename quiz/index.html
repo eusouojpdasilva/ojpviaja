@@ -126,11 +126,13 @@ function enviar(){
 }
 function etapaWhats(){
  atual=total;
- var msg="Oi João, respondi o quiz da aula e deixei este recado: "+respostas.comentario;
+ var rotulos={perfil:"Hoje sou",tempo:"Tempo de mercado",vende:"O que mais vendo",faturamento:"Faturamento mensal",clientes:"Clientes vêm de",trava:"O que mais trava",muse:"Uso do Muse",amanha:"Quero sair da aula sabendo"};
+ var linhas=PERGUNTAS.map(function(p){return rotulos[p.id]+": "+(respostas[p.id]||"")}).join("\n");
+ var msg="Oi João, respondi o quiz da aula de amanhã.\n\n"+linhas+"\n\nMeu recado: "+respostas.comentario;
  var href="https://wa.me/5561981784728?text="+encodeURIComponent(msg);
  mostrar('<section class="tela ativa"><p class="passo">Seu recado</p>'+
  '<h2>Quer me mandar isso no WhatsApp?</h2>'+
- '<p class="sub">Assim eu consigo te responder direto, sem você precisar repetir nada. É só tocar no botão: o WhatsApp abre com a mensagem pronta e você envia.</p>'+
+ '<p class="sub">Assim eu consigo te responder direto, sem você precisar repetir nada. O botão abre o WhatsApp com suas respostas do quiz e seu recado já escritos. Você só envia.</p>'+
  '<div class="recado">'+esc(respostas.comentario)+'</div>'+
  '<a class="btn zap" href="'+href+'" target="_blank" rel="noopener">Enviar meu recado no WhatsApp</a>'+
  '<button class="btn" onclick="final()">Continuar para pegar minha skill</button></section>');
