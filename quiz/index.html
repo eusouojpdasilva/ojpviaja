@@ -51,6 +51,9 @@ label{display:block;font-weight:600;margin-top:22px;color:var(--navy)}
 .copiar:hover{background:var(--navy2)}
 .pedido{background:var(--navy2);border-radius:14px;padding:18px;margin-top:26px;text-align:left;font-size:.95rem;line-height:1.6;color:#e6edf9;white-space:pre-wrap;word-break:break-word}
 .aviso{text-align:center;color:var(--muted);font-size:.9rem;margin-top:26px;line-height:1.55}
+.recado{background:#fff;border:2px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:28px;line-height:1.65;text-align:left;white-space:pre-wrap;word-break:break-word}
+.btn.zap{background:#1faa55}
+.btn.zap:hover{background:#178a44}
 .erro{display:none;text-align:center;color:#b3261e;font-weight:600;margin-top:18px}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 24px 30px}
 @media(max-width:480px){main{padding:32px 20px 48px}h1{font-size:1.65rem}.final{padding:36px 22px}}
@@ -105,9 +108,10 @@ function responder(i,btn){
 function aberta(){
  atual=PERGUNTAS.length;
  mostrar('<section class="tela ativa"><p class="passo">Pergunta 9 de 9</p>'+
- '<h2>Quer me deixar algum comentário, sugestão ou dúvida para amanhã?</h2>'+
- '<p class="opcional">Opcional. Pode pular se preferir.</p>'+
- '<textarea id="comentario" placeholder="Escreva aqui...">'+esc(respostas.comentario||"")+'</textarea>'+
+ '<h2>Precisa de ajuda agora?</h2>'+
+ '<p class="sub">Se você quer um diagnóstico da sua operação ou uma estratégia de captação de leads para um prazo apertado, me conta aqui o que está pegando. Eu leio pessoalmente e, na próxima tela, você pode me mandar esse mesmo recado no WhatsApp com um toque.</p>'+
+ '<p class="opcional">Opcional. Se está tudo sob controle, pode pular e pegar sua skill.</p>'+
+ '<textarea id="comentario" placeholder="Me conta o que está pegando...">'+esc(respostas.comentario||"")+'</textarea>'+
  '<button class="btn" id="enviar" onclick="enviar()">Enviar e receber a skill</button>'+
  '<p class="erro" id="erro">Não consegui enviar agora. Confira sua conexão e tente de novo.</p>'+
  '<button class="voltar" onclick="pergunta('+(PERGUNTAS.length-1)+')">Voltar</button></section>');
@@ -117,8 +121,19 @@ function enviar(){
  var btn=document.getElementById("enviar");btn.disabled=true;btn.textContent="Enviando...";
  var payload={respostas:respostas};
  fetch("/api/quiz/respostas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
- .then(function(r){if(!r.ok)throw new Error(r.status);final()})
+ .then(function(r){if(!r.ok)throw new Error(r.status);respostas.comentario?etapaWhats():final()})
  .catch(function(){btn.disabled=false;btn.textContent="Enviar e receber a skill";document.getElementById("erro").style.display="block"});
+}
+function etapaWhats(){
+ atual=total;
+ var msg="Oi João, respondi o quiz da aula e deixei este recado: "+respostas.comentario;
+ var href="https://wa.me/5561981784728?text="+encodeURIComponent(msg);
+ mostrar('<section class="tela ativa"><p class="passo">Seu recado</p>'+
+ '<h2>Quer me mandar isso no WhatsApp?</h2>'+
+ '<p class="sub">Assim eu consigo te responder direto, sem você precisar repetir nada. É só tocar no botão: o WhatsApp abre com a mensagem pronta e você envia.</p>'+
+ '<div class="recado">'+esc(respostas.comentario)+'</div>'+
+ '<a class="btn zap" href="'+href+'" target="_blank" rel="noopener">Enviar meu recado no WhatsApp</a>'+
+ '<button class="btn" onclick="final()">Continuar para pegar minha skill</button></section>');
 }
 var PEDIDO="Adicione as skills deste zip. Depois de instalar, use a skill do radar semanal de temas: me peça as referências e ofertas da minha agência e monte minha pauta semanal de temas para aprovação.";
 function final(){
