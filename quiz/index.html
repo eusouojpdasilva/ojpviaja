@@ -132,10 +132,9 @@ function etapaWhats(){
  var href="https://wa.me/5561981784728?text="+encodeURIComponent(msg);
  mostrar('<section class="tela ativa"><p class="passo">Seu recado</p>'+
  '<h2>Quer me mandar isso no WhatsApp?</h2>'+
- '<p class="sub">Assim eu consigo te responder direto, sem você precisar repetir nada. O botão abre o WhatsApp com suas respostas do quiz e seu recado já escritos. Você só envia.</p>'+
+ '<p class="sub">Assim eu consigo te responder direto, sem você precisar repetir nada. O botão abre o WhatsApp com suas respostas do quiz e seu recado já escritos. Você só envia. Ao tocar no botão, sua skill abre aqui também.</p>'+
  '<div class="recado">'+esc(respostas.comentario)+'</div>'+
- '<a class="btn zap" href="'+href+'" target="_blank" rel="noopener">Enviar meu recado no WhatsApp</a>'+
- '<button class="btn" onclick="final()">Continuar para pegar minha skill</button></section>');
+ '<a class="btn zap" href="'+href+'" target="_blank" rel="noopener" onclick="setTimeout(final,600)">Enviar no WhatsApp e pegar minha skill</a></section>');
 }
 var PEDIDO="Adicione as skills deste zip. Depois de instalar, use a skill do radar semanal de temas: me peça as referências e ofertas da minha agência e monte minha pauta semanal de temas para aprovação.";
 function final(){
