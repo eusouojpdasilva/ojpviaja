@@ -75,7 +75,7 @@ var PERGUNTAS=[
  {id:"muse",q:"Como está seu uso do Muse?",ops:["Nunca usei","Estou testando","Uso toda semana","Já tenho algo rodando sozinho"]},
  {id:"amanha",q:"Amanhã você quer sair da aula sabendo:",ops:["Criar a influencer","Montar o aplicativo de roteiro","Os dois","O sistema completo na agência"]}
 ];
-var respostas={}, atual=-1, total=PERGUNTAS.length+2;
+var respostas={}, atual=-1, total=PERGUNTAS.length+1;
 var app=document.getElementById("app"), barra=document.getElementById("barra");
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function progresso(){barra.style.width=Math.round(Math.max(atual+1,0)/total*100)+"%"}
@@ -106,24 +106,14 @@ function aberta(){
  '<h2>Quer me deixar algum comentário, sugestão ou dúvida para amanhã?</h2>'+
  '<p class="opcional">Opcional. Pode pular se preferir.</p>'+
  '<textarea id="comentario" placeholder="Escreva aqui...">'+esc(respostas.comentario||"")+'</textarea>'+
- '<button class="btn" onclick="contato()">Continuar</button>'+
- '<button class="voltar" onclick="pergunta('+(PERGUNTAS.length-1)+')">Voltar</button></section>');
-}
-function contato(){
- var c=document.getElementById("comentario"); if(c)respostas.comentario=c.value.trim();
- atual=PERGUNTAS.length+1;
- mostrar('<section class="tela ativa"><p class="passo">Quase lá</p>'+
- '<h2>Quer receber a skill também no WhatsApp?</h2>'+
- '<p class="sub">Opcional. Se preferir, pule e baixe a skill na próxima tela.</p>'+
- '<label for="nome">Seu nome</label><input type="text" id="nome" autocomplete="name" placeholder="Como posso te chamar">'+
- '<label for="whats">Seu WhatsApp com DDD</label><input type="tel" id="whats" autocomplete="tel" placeholder="(00) 00000-0000">'+
  '<button class="btn" id="enviar" onclick="enviar()">Enviar e receber a skill</button>'+
  '<p class="erro" id="erro">Não consegui enviar agora. Confira sua conexão e tente de novo.</p>'+
- '<button class="voltar" onclick="aberta()">Voltar</button></section>');
+ '<button class="voltar" onclick="pergunta('+(PERGUNTAS.length-1)+')">Voltar</button></section>');
 }
 function enviar(){
+ var c=document.getElementById("comentario"); if(c)respostas.comentario=c.value.trim();
  var btn=document.getElementById("enviar");btn.disabled=true;btn.textContent="Enviando...";
- var payload={respostas:respostas,nome:document.getElementById("nome").value.trim(),whatsapp:document.getElementById("whats").value.trim()};
+ var payload={respostas:respostas};
  fetch("/api/quiz/respostas",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
  .then(function(r){if(!r.ok)throw new Error(r.status);final()})
  .catch(function(){btn.disabled=false;btn.textContent="Enviar e receber a skill";document.getElementById("erro").style.display="block"});
