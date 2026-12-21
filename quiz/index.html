@@ -19,7 +19,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--
 .topo .quando{color:var(--sky);font-size:.85rem;margin-top:4px;font-weight:600}
 .progresso{height:6px;background:var(--pale)}
 .progresso div{height:100%;width:0;background:var(--blue);transition:width .35s ease}
-main{flex:1;width:100%;max-width:680px;margin:0 auto;padding:40px 28px 56px;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:min(680px,100vw);margin:0 auto;padding:40px 28px 56px;display:flex;flex-direction:column}
 .tela{display:none;flex-direction:column;flex:1}
 .tela.ativa{display:flex;animation:sobe .3s ease}
 @keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -53,7 +53,7 @@ label{display:block;font-weight:600;margin-top:22px;color:var(--navy)}
 .aviso{text-align:center;color:var(--muted);font-size:.9rem;margin-top:26px;line-height:1.55}
 .erro{display:none;text-align:center;color:#b3261e;font-weight:600;margin-top:18px}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 24px 30px}
-@media(max-width:480px){main{padding:32px 22px 48px}}
+@media(max-width:480px){main{padding:32px 20px 48px}h1{font-size:1.65rem}.final{padding:36px 22px}}
 </style>
 </head>
 <body>
