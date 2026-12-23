@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Subir gravação</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#16233a}button{background:#0c1d3d;color:#fff;border:0;padding:14px 28px;border-radius:999px;font-weight:700;cursor:pointer}#st{white-space:pre-wrap;background:#e9eff9;padding:16px;border-radius:12px}</style></head>
+<body><h1>Subir gravação da aula</h1><p>Escolha o arquivo aula-2212-editada.mp4 e clique em enviar. Não feche esta aba até aparecer PRONTO.</p>
+<input type="file" id="f" accept="video/mp4"><br><br><button id="b">Enviar</button><p id="st">aguardando</p>
+<script>
+var secret=location.hash.slice(1),st=document.getElementById("st");
+document.getElementById("b").onclick=async function(){
+ var file=document.getElementById("f").files[0];if(!file){st.textContent="escolha o arquivo";return}
+ this.disabled=true;
+ try{
+  var r=await fetch("/api/gravacao/upload?a=start",{method:"POST",headers:{"x-secret":secret}});
+  if(!r.ok)throw new Error("start "+r.status);
+  var uploadId=(await r.json()).uploadId;
+  var CH=16*1024*1024,parts=[],n=Math.ceil(file.size/CH);
+  for(var i=0;i<n;i++){
+   var blob=file.slice(i*CH,Math.min(file.size,(i+1)*CH)),done=false;
+   for(var tent=0;tent<4&&!done;tent++){
+    try{var pr=await fetch("/api/gravacao/upload?a=part",{method:"POST",headers:{"x-secret":secret,"x-upload-id":uploadId,"x-part":String(i+1)},body:blob});
+     if(!pr.ok)throw new Error("part "+pr.status);parts.push(await pr.json());done=true;}
+    catch(e){st.textContent="parte "+(i+1)+"/"+n+" falhou, tentando de novo";await new Promise(function(x){setTimeout(x,3000)});}
+   }
+   if(!done)throw new Error("parte "+(i+1)+" nao subiu");
+   st.textContent="subindo: "+(i+1)+"/"+n+" partes ("+Math.round((i+1)/n*100)+"%)";
+  }
+  var cr=await fetch("/api/gravacao/upload?a=complete",{method:"POST",headers:{"x-secret":secret,"x-upload-id":uploadId,"Content-Type":"application/json"},body:JSON.stringify(parts)});
+  if(!cr.ok)throw new Error("complete "+cr.status);
+  var res=await cr.json();st.textContent="PRONTO tamanho="+res.size;
+ }catch(e){st.textContent="ERRO "+e.message;this.disabled=false;}
+};
+</script></body></html>

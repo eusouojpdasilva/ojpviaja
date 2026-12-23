@@ -1,0 +1,61 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Gravação da aula de 22/12 | Muse para Agentes de Viagens</title>
+<style>
+:root{--navy:#0c1d3d;--navy2:#13294f;--blue:#2f5da8;--sky:#7ca6dc;--pale:#e9eff9;--cream:#f7f3ea;--paper:#fffdf8;--ink:#16233a;--muted:#5d6b82;--line:#dbe4f1;--gold:#e3c877}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+.wrap{width:min(980px,calc(100% - 40px));margin:auto;padding:44px 0}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);text-align:center}
+h1,h2{font-weight:800;line-height:1.1;margin:10px 0;text-wrap:balance;text-align:center}
+h1{font-size:clamp(1.9rem,5vw,3rem)}h2{font-size:clamp(1.6rem,4vw,2.4rem)}
+.sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 26px}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:20px;box-shadow:0 24px 70px rgba(12,29,61,.18)}
+.aviso{text-align:center;font-weight:700;color:var(--navy);background:var(--pale);border-radius:999px;padding:10px 18px;width:fit-content;margin:22px auto 0}
+section.azul{background:var(--navy);color:#fff}section.azul .sub{color:#c9d8f2}section.azul .eyebrow{color:var(--sky)}
+.preco{text-align:center;font-size:clamp(3rem,9vw,4.6rem);font-weight:800;line-height:1}
+.preco small{display:block;font-size:1rem;font-weight:600;color:#c9d8f2;margin-top:10px}
+ul{max-width:620px;margin:26px auto;padding:0;list-style:none}
+li{padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.16)}
+li b{color:var(--gold)}
+.btn{display:block;width:fit-content;margin:28px auto 0;background:var(--gold);color:var(--navy);font-weight:800;font-size:1.1rem;text-decoration:none;padding:18px 38px;border-radius:999px;text-align:center}
+.contador{display:flex;gap:14px;justify-content:center;margin:26px 0 4px;flex-wrap:wrap}
+.contador div{background:var(--paper);border:1px solid var(--line);border-radius:16px;min-width:82px;padding:14px 10px;text-align:center}
+.contador b{display:block;font-size:2rem;color:var(--navy);line-height:1}
+.contador span{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fim{text-align:center;color:var(--muted);font-size:.92rem;margin-top:22px}
+</style></head><body>
+<section><div class="wrap">
+<p class="eyebrow">Aula ao vivo de 22/12</p>
+<h1>Gravação da aula: o Muse dentro da sua agência</h1>
+<p class="sub">Para quem se inscreveu e não conseguiu assistir ao vivo, ou quer rever com calma. Aperta o play e anota o que for aplicar na sua operação.</p>
+<video controls playsinline preload="metadata" src="/api/gravacao/video"></video>
+<p class="aviso">Esta gravação fica no ar por no máximo 24 horas. Depois, sai do ar.</p>
+</div></section>
+<section class="azul"><div class="wrap">
+<p class="eyebrow">Curso Muse para Agentes de Viagens</p>
+<h2>Do post à reserva, com o Muse trabalhando na sua agência</h2>
+<p class="sub">4 módulos e 14 aulas, do contexto da agência ao follow-up, com o método em oito etapas que você viu na aula.</p>
+<p class="preco">R$ 67<small>até 31/12/2026. A partir de 01/01/2027, R$ 127.</small></p>
+<ul>
+<li><b>Bônus:</b> aula de clone e influencer digital para a sua agência</li>
+<li><b>Bônus:</b> aula do app interativo de roteiro para entregar ao cliente</li>
+<li><b>Bônus:</b> banco de prompts da agência, mais de 200 prompts em 9 categorias</li>
+<li>Área de membros própria, com as aulas e os materiais do curso</li>
+</ul>
+<a class="btn" href="https://pay.herospark.com/muse-para-agentes-de-viagens-558560?utm_source=gravacao-aula-2212&utm_medium=pagina&utm_campaign=curso-muse">Quero entrar no curso por R$ 67</a>
+</div></section>
+<section><div class="wrap">
+<p class="eyebrow">Preço de dezembro</p>
+<h2>O R$ 67 termina em 31/12</h2>
+<p class="sub">Quem entra agora pega o curso completo com os três bônus pelo preço de dezembro. Em janeiro, o mesmo curso passa a R$ 127.</p>
+<div class="contador" id="contador">
+<div><b id="d">0</b><span>dias</span></div><div><b id="h">0</b><span>horas</span></div><div><b id="m">0</b><span>minutos</span></div><div><b id="s">0</b><span>segundos</span></div>
+</div>
+<a class="btn" href="https://pay.herospark.com/muse-para-agentes-de-viagens-558560?utm_source=gravacao-aula-2212&utm_medium=pagina&utm_campaign=curso-muse">Garantir minha vaga por R$ 67</a>
+<p class="fim">Pagamento pela HeroSpark. A gravação desta página sai do ar em no máximo 24 horas; o curso fica na sua área de membros.</p>
+</div></section>
+<script>
+var fim=new Date("2026-12-31T23:59:59-03:00").getTime();
+function t(){var r=Math.max(0,fim-Date.now());var d=Math.floor(r/864e5),h=Math.floor(r/36e5)%24,m=Math.floor(r/6e4)%60,s=Math.floor(r/1e3)%60;
+document.getElementById("d").textContent=d;document.getElementById("h").textContent=h;document.getElementById("m").textContent=m;document.getElementById("s").textContent=s;}
+t();setInterval(t,1000);
+</script></body></html>

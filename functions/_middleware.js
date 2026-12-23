@@ -15,6 +15,7 @@ const PASTA_POR_DOMINIO = {
   "app.ojpviaja.com.br": "/app",
   "muse.ojpviaja.com.br": "/app",
   "quiz.ojpviaja.com.br": "/quiz",
+  "gravacao.ojpviaja.com.br": "/gravacao",
 };
 
 export async function onRequest(context) {
@@ -34,7 +35,7 @@ export async function onRequest(context) {
     // Reescrever /api para /app/api tiraria a API do ar nesses dominios.
     const host = url.hostname.toLowerCase();
     const apiMembros =
-      (host === "app.ojpviaja.com.br" || host === "muse.ojpviaja.com.br" || host === "quiz.ojpviaja.com.br") &&
+      (host === "app.ojpviaja.com.br" || host === "muse.ojpviaja.com.br" || host === "quiz.ojpviaja.com.br" || host === "gravacao.ojpviaja.com.br") &&
       (url.pathname === "/api" || url.pathname.startsWith("/api/"));
 
     if (pasta && !jaEstaNaPasta && !linkRastreavelGuia && !apiMembros) {
