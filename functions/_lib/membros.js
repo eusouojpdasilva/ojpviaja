@@ -599,6 +599,9 @@ async function actionMe({ request, env, db, url }) {
   const entitlements = await activeEntitlements(db, user.id);
   return json({
     user: { id: user.id, email: user.email, name: user.name },
+    grupo_alunos_url: entitlements.some((e) => e.product_slug === "curso-muse")
+      ? "https://chat.whatsapp.com/Kaj6RMwkJk02Ba4cDKCP1w"
+      : null,
     entitlements: entitlements.map((e) => ({
       product_slug: e.product_slug,
       product_name: e.product_name,

@@ -399,6 +399,7 @@ details.transc p{color:var(--muted);font-size:.94rem}
       <button class="nav-item" data-nav="mural"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg> Mural <span class="badge">2 novos</span></button>
       <button class="nav-item" data-nav="atualizacoes"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 10-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9M10 20a2.2 2.2 0 004 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Encontros e novidades</button>
       <button class="nav-item" data-nav="gravacoes"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor"/></svg> Gravações dos encontros</button>
+      <a class="nav-item" data-grupo-alunos href="#" target="_blank" rel="noopener" style="text-decoration:none;display:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19M16 5.6a3.2 3.2 0 010 5.9M17.8 14.7c1.7.5 2.9 1.9 3.3 4.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> Grupo de alunos</a>
       <a class="nav-item" href="https://wa.me/5561981784728?text=Ol%C3%A1!%20Sou%20aluno%20do%20curso%20Muse%20para%20Agentes%20de%20Viagens%20e%20preciso%20de%20suporte." target="_blank" rel="noopener" style="text-decoration:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1121 11.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 8.6c.2-.5.5-.5.8-.5h.6c.2 0 .5 0 .6.5l.3 1.2c0 .2 0 .4-.2.6l-.4.5a6.6 6.6 0 002.9 2.9l.5-.4c.2-.2.4-.2.6-.2l1.2.3c.5.1.5.4.5.6v.6c0 .3 0 .6-.5.8-2.7 1-7.4-3.7-6.4-6.4z" fill="currentColor"/></svg> Suporte no WhatsApp</a>
       <button class="nav-item" type="button" data-theme-btn aria-label="Alternar entre tema claro e escuro"><svg class="ic-moon" width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M20 13.5A8.5 8.5 0 1110.5 4 6.8 6.8 0 0020 13.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="ic-sun" width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="lbl-dark">Tema escuro</span><span class="lbl-light">Tema claro</span></button>
       <div class="side-user">
@@ -681,6 +682,11 @@ details.transc p{color:var(--muted);font-size:.94rem}
             <h2>Encontros e novidades</h2>
             <p>Agenda dos encontros ao vivo da trilha e o registro do que entrou de novo na área de membros.</p>
           </div>
+          <div class="card" data-grupo-alunos-card style="display:none;margin-bottom:18px">
+            <h3 style="font-size:1.05rem">Grupo fechado de alunos</h3>
+            <p class="mini" style="margin:8px 0 14px;line-height:1.7">Grupo fechado de alunos no WhatsApp, com aulas semanais a partir de janeiro. Entre para acompanhar os avisos e tirar dúvidas com a turma.</p>
+            <a class="btn btn-dark btn-sm" data-grupo-alunos href="#" target="_blank" rel="noopener" style="text-decoration:none">Entrar no grupo de alunos</a>
+          </div>
           <div class="grid2" style="align-items:start">
             <div class="card">
               <h3 style="font-size:1.05rem">Próximos encontros ao vivo</h3>
@@ -909,10 +915,16 @@ function membrosCarregarDados(meData){
     membrosAplicarProgresso(achou?acc:{});
   });
 }
+function membrosAplicarGrupo(data){
+  var url=data&&data.grupo_alunos_url;
+  if(!url)return;
+  document.querySelectorAll('[data-grupo-alunos]').forEach(function(a){a.href=url;a.style.display='';});
+  document.querySelectorAll('[data-grupo-alunos-card]').forEach(function(c){c.style.display='';});
+}
 function membrosLoadMe(){
   return membrosFetch('/api/membros/me').then(function(r){
     var u=r.ok?membrosUserFrom(r.data):null;
-    if(u){membrosAplicarUsuario(u);membrosCarregarDados(r.data);return true;}
+    if(u){membrosAplicarUsuario(u);membrosAplicarGrupo(r.data);membrosCarregarDados(r.data);return true;}
     if(!membrosIndisponivel(r))membrosModoReal(); /* API viva, sem sessao: sem atalho demo */
     else membros.api=false;
     return false;
