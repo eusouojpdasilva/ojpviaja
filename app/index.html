@@ -398,6 +398,7 @@ details.transc p{color:var(--muted);font-size:.94rem}
       <div class="nav-label">Comunidade</div>
       <button class="nav-item" data-nav="mural"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H9l-5 4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg> Mural <span class="badge">2 novos</span></button>
       <button class="nav-item" data-nav="atualizacoes"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 10-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9M10 20a2.2 2.2 0 004 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Encontros e novidades</button>
+      <button class="nav-item" data-nav="gravacoes"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor"/></svg> Gravações dos encontros</button>
       <a class="nav-item" href="https://wa.me/5561981784728?text=Ol%C3%A1!%20Sou%20aluno%20do%20curso%20Muse%20para%20Agentes%20de%20Viagens%20e%20preciso%20de%20suporte." target="_blank" rel="noopener" style="text-decoration:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 01-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1121 11.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 8.6c.2-.5.5-.5.8-.5h.6c.2 0 .5 0 .6.5l.3 1.2c0 .2 0 .4-.2.6l-.4.5a6.6 6.6 0 002.9 2.9l.5-.4c.2-.2.4-.2.6-.2l1.2.3c.5.1.5.4.5.6v.6c0 .3 0 .6-.5.8-2.7 1-7.4-3.7-6.4-6.4z" fill="currentColor"/></svg> Suporte no WhatsApp</a>
       <button class="nav-item" type="button" data-theme-btn aria-label="Alternar entre tema claro e escuro"><svg class="ic-moon" width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M20 13.5A8.5 8.5 0 1110.5 4 6.8 6.8 0 0020 13.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="ic-sun" width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="lbl-dark">Tema escuro</span><span class="lbl-light">Tema claro</span></button>
       <div class="side-user">
@@ -542,7 +543,7 @@ details.transc p{color:var(--muted);font-size:.94rem}
               <p id="playerNote">O vídeo desta aula entra aqui na próxima etapa do projeto.<br>A estrutura de exibição já está pronta para receber a hospedagem definitiva.</p>
             </div>
           </div>
-          <div class="video-aviso" id="videoAviso">As aulas começarão a ser divulgadas a partir do dia 18 de dezembro.</div>
+          <div class="video-aviso" id="videoAviso">As aulas começarão a ser divulgadas a partir do dia 31 de dezembro.</div>
           <div class="aula-grid mt">
             <div class="stack">
               <div>
@@ -658,6 +659,22 @@ details.transc p{color:var(--muted);font-size:.94rem}
           </div>
         </div>
 
+        <!-- ===== GRAVACOES DOS ENCONTROS ===== -->
+        <div class="view" id="view-gravacoes">
+          <div class="view-head">
+            <h2>Gravações dos encontros</h2>
+            <p>Os encontros ao vivo do curso, gravados para assistir ou rever com calma, no seu ritmo.</p>
+          </div>
+          <div class="card">
+            <div class="live-box" style="padding:6px 0">
+              <div class="live-date"><div class="d">22</div><div class="m">dez</div></div>
+              <div style="flex:1"><strong>Encontro ao vivo de 22/12/2026</strong><p class="mini" style="margin:2px 0 0">Influencer digital e aplicativo de roteiro em detalhe, com revisão do método e respostas às dúvidas da turma.</p></div>
+              <button class="btn btn-dark btn-sm" data-open-lesson="18">Assistir</button>
+            </div>
+          </div>
+          <p class="mini" style="margin-top:14px">As próximas gravações entram aqui depois de cada encontro ao vivo.</p>
+        </div>
+
         <!-- ===== ATUALIZAÇÕES / ENCONTROS ===== -->
         <div class="view" id="view-atualizacoes">
           <div class="view-head">
@@ -741,7 +758,8 @@ var AULAS = [
  {id:14,etapa:8,titulo:"Leitura semanal: onde vazou e qual o próximo teste",dur:"26 min",desc:"A leitura do caminho completo, uma vez por semana: descoberta, intenção, entrega, conversa, oferta e resultado. Você recebe o resumo do que aconteceu, onde vazou, a evidência e um único próximo teste. Curtida é sinal de descoberta, não prova comercial.",topicos:["As seis estações do caminho completo","Como achar o vazamento com evidência","Um teste por semana, nem mais, nem menos"],prompt:"Faça a leitura semanal da minha agência: percorra descoberta, intenção, entrega, conversa, oferta e resultado. Me entregue o resumo do que aconteceu, onde vazou, a evidência de cada ponto e um único próximo teste para a semana que vem.",transc:"Transcrição demonstrativa. A leitura fecha o ciclo e alimenta o radar da semana seguinte. Sem ela, a agência produz no escuro. Com ela, cada semana testa uma hipótese de cada vez, e o método vai ficando mais preciso para a sua operação.",tarefas:["Fazer a primeira leitura com os dados da semana","Definir o próximo teste e registrar a decisão"]},
  {id:15,etapa:9,titulo:"Aula bônus: Clone e influencer digital",dur:"Bônus",desc:"Clonar você ou criar uma influencer digital para a agência, com ficha técnica de rosto e corpo, prompt mestre e conferência antes de publicar. A aula gravada entra aqui quando for liberada.",topicos:["Ficha técnica de rosto e corpo","Prompt mestre de cena","Conferência antes de publicar"],prompt:"Monte a ficha técnica do meu clone a partir das fotos que vou anexar: rosto em vários ângulos e expressões e corpo inteiro em roupa neutra. Depois me entregue o prompt mestre de cena.",transc:"A transcrição entra junto com o vídeo desta aula bônus.",tarefas:["Separar uma foto de rosto e uma de corpo inteiro"]},
  {id:16,etapa:9,titulo:"Aula bônus: App interativo de roteiro para o cliente",dur:"Bônus",desc:"Entregar o roteiro aprovado como aplicativo interativo com a cara do cliente, aberto por link no celular, em vez de PDF ou Canva. A aula gravada entra aqui quando for liberada.",topicos:["Do roteiro aprovado ao aplicativo","Link para abrir no celular do cliente","Identidade visual do cliente no app"],prompt:"Transforme este roteiro aprovado em um aplicativo interativo para o cliente abrir por link no celular, com a identidade visual dele e os dias do roteiro navegáveis.",transc:"A transcrição entra junto com o vídeo desta aula bônus.",tarefas:["Escolher um roteiro aprovado para virar aplicativo"]},
- {id:17,etapa:9,titulo:"Bônus: Banco de prompts da agência",dur:"Bônus",desc:"Mais de 200 prompts em 9 categorias para as tarefas da agência, em prompts.ojpviaja.com.br. Abra o banco, escolha a categoria da tarefa e adapte o prompt ao contexto da sua agência.",topicos:["Mais de 200 prompts em 9 categorias","Como adaptar cada prompt ao seu contexto"],prompt:"Abra prompts.ojpviaja.com.br, escolha a categoria da sua tarefa e adapte o prompt com o contexto e o brand book da sua agência antes de rodar.",transc:"Este bônus é o banco de prompts, sem vídeo.",tarefas:["Abrir o banco de prompts e salvar os favoritos da sua agência"]}
+ {id:17,etapa:9,titulo:"Bônus: Banco de prompts da agência",dur:"Bônus",desc:"Mais de 200 prompts em 9 categorias para as tarefas da agência, em prompts.ojpviaja.com.br. Abra o banco, escolha a categoria da tarefa e adapte o prompt ao contexto da sua agência.",topicos:["Mais de 200 prompts em 9 categorias","Como adaptar cada prompt ao seu contexto"],prompt:"Abra prompts.ojpviaja.com.br, escolha a categoria da sua tarefa e adapte o prompt com o contexto e o brand book da sua agência antes de rodar.",transc:"Este bônus é o banco de prompts, sem vídeo.",tarefas:["Abrir o banco de prompts e salvar os favoritos da sua agência"]},
+ {id:18,etapa:10,titulo:"Encontro ao vivo de 22/12/2026",dur:"Encontro ao vivo",desc:"Gravação do encontro ao vivo de 22/12/2026: influencer digital e aplicativo de roteiro em detalhe, com revisão do método e respostas às dúvidas da turma. Assista ou reveja com calma, pausando para aplicar na sua agência.",topicos:["Influencer digital da agência em detalhe","Aplicativo interativo de roteiro para o cliente","Revisão do método e dúvidas da turma"],prompt:"Depois de assistir ao encontro, peça ao Muse da sua agência: revise meu plano com base no que foi mostrado no encontro de 22/12, influencer digital e aplicativo de roteiro, e me diga o próximo passo mais simples para aplicar esta semana.",transc:"Gravação do encontro ao vivo de 22/12/2026, disponível para alunos na área de membros.",tarefas:["Assistir ao encontro e anotar o que aplicar na sua agência"]}
 ];
 var BIBLIOTECA = [
 {nome:"Pacote completo de skills do método",etapa:"Método completo",tipo:"skill",pacote:true,desc:"Skill mestra e skills das oito etapas, atualizadas com o teste final. Baixe o pacote, descompacte e instale no seu Muse.",txt:"Instale estas skills no meu Muse como skills personalizadas, mantendo os nomes das pastas e o conteúdo de cada SKILL.md sem resumir nem reescrever. Depois de instalar, liste as skills instaladas e confirme que a skill mestra muse_para_agentes_viagens está ativa."},
@@ -1020,7 +1038,7 @@ document.getElementById('btnLogout').addEventListener('click',function(){
 
 /* navigation */
 function showView(name){
-  var map={home:'view-home',cursos:'view-cursos',curso:'view-curso',aula:'view-aula',biblioteca:'view-biblioteca',agencia:'view-agencia',mural:'view-mural',atualizacoes:'view-atualizacoes'};
+  var map={home:'view-home',cursos:'view-cursos',curso:'view-curso',aula:'view-aula',biblioteca:'view-biblioteca',agencia:'view-agencia',mural:'view-mural',atualizacoes:'view-atualizacoes',gravacoes:'view-gravacoes'};
   document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});
   var el=document.getElementById(map[name]);if(el)el.classList.add('on');
   var navName=(name==='aula')?'curso':name;
@@ -1049,7 +1067,7 @@ function refreshProgress(){
       cb=document.getElementById('continueBtn');
   if(gs&&ct&&cti&&cd&&cb){
     if(d===0){
-      gs.textContent='Boas-vindas ao curso. As aulas começarão a ser divulgadas a partir do dia 18 de dezembro. Comece pela Etapa 1 quando a primeira aula estiver no ar.';
+      gs.textContent='Boas-vindas ao curso. As aulas começarão a ser divulgadas a partir do dia 31 de dezembro. Comece pela Etapa 1 quando a primeira aula estiver no ar.';
       ct.textContent='Comece por aqui';
     }else if(d>=14){
       gs.textContent='Você concluiu todas as aulas do curso. Parabéns pelo caminho feito.';
@@ -1161,11 +1179,11 @@ var currentLesson=null;
 function openLesson(id){
   var a=AULAS.filter(function(x){return x.id===id})[0];if(!a)return;currentLesson=a;membrosResetPlayer();
   var av=document.getElementById('videoAviso');if(av)av.classList.toggle('hidden',!!membros.videoByLesson[id]);
-  var et=ETAPAS[a.etapa-1];
+  var et=ETAPAS[a.etapa-1]||{titulo:'Gravações dos encontros'};
   document.getElementById('crumbAula').textContent=a.titulo;
-  document.getElementById('aulaEtapa').textContent='Etapa '+a.etapa+' · '+et.titulo;
+  document.getElementById('aulaEtapa').textContent=a.etapa===10?'Gravações dos encontros':('Etapa '+a.etapa+' · '+et.titulo);
   document.getElementById('aulaTitulo').textContent=a.titulo;
-  document.getElementById('aulaMeta').textContent='Duração '+a.dur+' · Muse para Agentes de Viagens';
+  document.getElementById('aulaMeta').textContent=(a.etapa===10?a.dur:('Duração '+a.dur))+' · Muse para Agentes de Viagens';
   document.getElementById('aulaDesc').textContent=a.desc;
   document.getElementById('aulaTopicos').innerHTML=a.topicos.map(function(t){return '<li style="margin-bottom:6px">'+t+'</li>'}).join('');
   document.getElementById('promptBox').textContent=a.prompt;
