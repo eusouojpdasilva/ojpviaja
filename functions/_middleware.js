@@ -15,8 +15,13 @@ const PASTA_POR_DOMINIO = {
   "app.ojpviaja.com.br": "/app",
   "muse.ojpviaja.com.br": "/app",
   "quiz.ojpviaja.com.br": "/quiz",
-  "gravacao.ojpviaja.com.br": "/gravacao",
 };
+
+// A gravação pública da aula de 22/12 ficou no ar por 24h e o prazo acabou
+// em 24/12/2026. O endereço inteiro redireciona para a página de vendas do
+// curso. A gravação permanente dos alunos segue na área de membros.
+const HOST_GRAVACAO = "gravacao.ojpviaja.com.br";
+const PAGINA_DE_VENDAS = "https://museparagentesdeviagens.com.br/";
 
 export async function onRequest(context) {
   const { request, next } = context;
@@ -24,6 +29,17 @@ export async function onRequest(context) {
   let destino = null;
   try {
     const url = new URL(request.url);
+    if (url.hostname.toLowerCase() === HOST_GRAVACAO) {
+      const vendas = new URL(PAGINA_DE_VENDAS);
+      // Mantém os parâmetros que vieram no link e marca a origem.
+      url.searchParams.forEach((valor, chave) => {
+        vendas.searchParams.set(chave, valor);
+      });
+      if (!vendas.searchParams.has("utm_source")) {
+        vendas.searchParams.set("utm_source", "gravacao-aula-2212");
+      }
+      return Response.redirect(vendas.toString(), 302);
+    }
     const pasta = PASTA_POR_DOMINIO[url.hostname.toLowerCase()];
     const jaEstaNaPasta =
       pasta && (url.pathname === pasta || url.pathname.startsWith(pasta + "/"));
@@ -35,7 +51,7 @@ export async function onRequest(context) {
     // Reescrever /api para /app/api tiraria a API do ar nesses dominios.
     const host = url.hostname.toLowerCase();
     const apiMembros =
-      (host === "app.ojpviaja.com.br" || host === "muse.ojpviaja.com.br" || host === "quiz.ojpviaja.com.br" || host === "gravacao.ojpviaja.com.br") &&
+      (host === "app.ojpviaja.com.br" || host === "muse.ojpviaja.com.br" || host === "quiz.ojpviaja.com.br") &&
       (url.pathname === "/api" || url.pathname.startsWith("/api/"));
 
     if (pasta && !jaEstaNaPasta && !linkRastreavelGuia && !apiMembros) {
